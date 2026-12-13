@@ -799,7 +799,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
       width: min(440px, 100%);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .tab {
@@ -870,6 +870,238 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
       flex: 0 0 auto;
       min-width: 8.5rem;
       padding: 0.55rem 1rem;
+    }
+
+    .printer-status {
+      display: grid;
+      gap: 0.7rem;
+      padding: 0 var(--pad);
+      margin-top: 0.85rem;
+    }
+
+    .printer-file {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      overflow-wrap: anywhere;
+    }
+
+    .printer-state {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .printer-progress {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .printer-progress-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--walnut-soft) 35%, transparent);
+      overflow: hidden;
+    }
+
+    .printer-progress-bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--walnut-mid), var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .printer-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem 0.75rem;
+    }
+
+    .printer-meta div {
+      min-width: 0;
+      padding: 0.55rem 0.65rem;
+      border-radius: 14px;
+      background: var(--field);
+      border: 1px solid var(--line);
+    }
+
+    .printer-meta .label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .printer-meta .value {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .printer-alert {
+      margin: 0;
+      padding: 0.7rem 0.8rem;
+      border-radius: 14px;
+      background: color-mix(in srgb, #c47a52 35%, transparent);
+      border: 1px solid color-mix(in srgb, #c47a52 45%, var(--line));
+      font-size: 0.86rem;
+      font-weight: 650;
+    }
+
+    .printer-alert[hidden] { display: none; }
+
+    .printer-offline {
+      margin: 0.85rem var(--pad) 0;
+      padding: 0.75rem 0.85rem;
+      border-radius: 14px;
+      background: color-mix(in srgb, #a4473d 28%, transparent);
+      border: 1px solid color-mix(in srgb, #a4473d 40%, var(--line));
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+
+    .printer-offline[hidden] { display: none; }
+
+    .printer-controls {
+      display: grid;
+      gap: 0.65rem;
+      padding: 0 var(--pad);
+      margin-top: 0.85rem;
+    }
+
+    .printer-controls .row { padding: 0; }
+
+    .speed-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.55rem;
+      align-items: end;
+    }
+
+    .speed-row .field {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+    }
+
+    .speed-row .primary {
+      flex: 0 0 auto;
+      min-width: 5.5rem;
+    }
+
+    .parts-map-wrap {
+      padding: 0 var(--pad) var(--pad);
+      margin-top: 0.75rem;
+    }
+
+    .parts-canvas-shell {
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(to right, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px) 0 0 / 12.5% 12.5%,
+        linear-gradient(to bottom, color-mix(in srgb, var(--line) 70%, transparent) 1px, transparent 1px) 0 0 / 12.5% 12.5%,
+        color-mix(in srgb, var(--walnut-deep) 40%, transparent);
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    #parts-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .parts-list {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .parts-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--field);
+      color: inherit;
+      font: inherit;
+      text-align: left;
+    }
+
+    .parts-item[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    .parts-item.is-current .parts-name { color: var(--accent); }
+    .parts-item.is-excluded { opacity: 0.55; }
+    .parts-badge {
+      flex: 0 0 auto;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .confirm-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: end center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .confirm-sheet[hidden] { display: none; }
+
+    .confirm-card {
+      width: min(420px, 100%);
+      margin-bottom: max(0.5rem, env(safe-area-inset-bottom));
+      padding: var(--pad);
+      border-radius: 22px;
+      background: var(--card-solid);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--surface-shadow);
+    }
+
+    .confirm-card h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .confirm-card p {
+      margin: 0.55rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      overflow-wrap: anywhere;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .confirm-actions .text-btn,
+    .confirm-actions .primary {
+      flex: 1;
     }
   </style>
 </head>
@@ -943,6 +1175,29 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
       <div class="row group-actions-row">
         <button class="text-btn" type="button" id="add-group">Crear grupo</button>
       </div>
+    </section>
+
+    <section class="view" id="view-printer" hidden>
+      <h2 class="section-label">Impresora 3D</h2>
+      <p class="printer-offline" id="printer-offline" hidden>Impresora sin conexión</p>
+
+      <div class="panel" id="printer-status-panel">
+        <h2 class="subhead">Estado</h2>
+        <div class="printer-status">
+          <p class="printer-file" id="printer-file">Sin archivo</p>
+          <p class="printer-state" id="printer-state">Sin conexión</p>
+          <p class="printer-alert" id="printer-filament" hidden>Esperando cambio de filamento</p>
+          <div class="printer-progress" aria-label="Progreso de impresión">
+            <div class="printer-progress-bar" aria-hidden="true"><span id="printer-progress-fill"></span></div>
+            <div class="printer-meta">
+              <div><span class="label">Progreso</span><span class="value" id="printer-progress">—</span></div>
+              <div><span class="label">Restante</span><span class="value" id="printer-eta">—</span></div>
+              <div><span class="label">Transcurrido</span><span class="value" id="printer-elapsed">—</span></div>
+              <div><span class="label">Velocidad</span><span class="value" id="printer-speed">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <h2 class="section-label">Cámara</h2>
       <article class="tile" id="tile-camera">
@@ -959,6 +1214,43 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
               <p>Cámara no disponible</p>
               <button class="text-btn" id="camera-retry" type="button">Reintentar</button>
             </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="panel" id="printer-controls-panel">
+        <h2 class="subhead">Controles</h2>
+        <div class="printer-controls">
+          <div class="row">
+            <button class="primary" id="printer-pause-resume" type="button" disabled>Pausar</button>
+            <button class="text-btn danger" id="printer-cancel" type="button" disabled>Cancelar</button>
+          </div>
+          <label class="field-label" for="printer-speed-input">Velocidad (%)</label>
+          <div class="speed-row">
+            <input class="field" id="printer-speed-input" type="number" min="1" max="200" step="1" value="100" inputmode="numeric" disabled>
+            <button class="primary" id="printer-speed-apply" type="button" disabled>Aplicar</button>
+          </div>
+          <p class="help" id="printer-action-msg"></p>
+        </div>
+      </div>
+
+      <article class="tile" id="tile-parts">
+        <div class="tile-row">
+          <button class="tile-main" id="open-parts" type="button" aria-expanded="false" aria-controls="extra-parts">
+            <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h7v7H4zM13 6h7v4h-7zM13 12h7v6h-7zM4 15h7v3H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+            <span class="tile-copy"><span class="tile-name">Piezas en la cama</span><span class="tile-sub" id="parts-sub">Cerrado</span></span>
+          </button>
+        </div>
+        <div class="tile-extra" id="extra-parts" hidden>
+          <div class="parts-map-wrap">
+            <div class="parts-canvas-shell">
+              <canvas id="parts-canvas" width="650" height="650" aria-label="Mapa de piezas 325 por 325 mm"></canvas>
+            </div>
+            <div class="parts-list" id="parts-list"></div>
+            <div class="row" style="padding:0.75rem 0 0">
+              <button class="text-btn danger" id="parts-exclude" type="button" disabled>Excluir pieza</button>
+            </div>
+            <p class="help" id="parts-msg"></p>
           </div>
         </div>
       </article>
@@ -1045,6 +1337,7 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
           <button class="menu-row" type="button" data-page="settings-light">Encendido <span aria-hidden="true">›</span></button>
           <button class="menu-row" type="button" data-page="settings-alternate">Modo alternado <span aria-hidden="true">›</span></button>
           <button class="menu-row" type="button" data-page="settings-camera">Cámara <span aria-hidden="true">›</span></button>
+          <button class="menu-row" type="button" data-page="settings-printer">Impresora 3D <span aria-hidden="true">›</span></button>
           <button class="menu-row" type="button" data-page="settings-firmware">Firmware <span aria-hidden="true">›</span></button>
           <button class="menu-row" id="open-link" type="button" data-page="settings-link" hidden>Conexión <span aria-hidden="true">›</span></button>
         </div>
@@ -1092,6 +1385,17 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
         </div>
       </div>
 
+      <div class="settings-page" id="settings-printer" hidden>
+        <div class="panel">
+          <button class="back" type="button">‹ Ajustes</button>
+          <h2 class="subhead">Impresora 3D</h2>
+          <p class="help">Dirección HTTP de Moonraker. El WebSocket usa el mismo host en /websocket. Se guarda en este dispositivo.</p>
+          <label class="field-label" for="printer-url">URL de Moonraker</label>
+          <input class="field" id="printer-url" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.0.6:7125" required>
+          <div class="row"><button class="primary" id="save-printer" type="button">Guardar</button></div>
+        </div>
+      </div>
+
       <div class="settings-page" id="settings-firmware" hidden>
         <div class="panel">
           <button class="back" type="button">‹ Ajustes</button>
@@ -1116,9 +1420,21 @@ const char INDEX_HTML[] PROGMEM = R"rawliteral(
     </section>
   </div>
 
+  <div class="confirm-sheet" id="confirm-sheet" hidden>
+    <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Confirmar</h2>
+      <p id="confirm-body"></p>
+      <div class="confirm-actions">
+        <button class="text-btn" type="button" id="confirm-cancel">Cancelar</button>
+        <button class="primary" type="button" id="confirm-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="tabbar" aria-label="Secciones">
     <div class="tabbar-inner">
       <button class="tab" type="button" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.5z" fill="currentColor"/></svg>Inicio</button>
+      <button class="tab" type="button" data-view="printer" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V5h12v3M6 17h3v3h6v-3h3v-6H6v6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 13h2M14 13h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Impresora</button>
       <button class="tab" type="button" data-view="routines" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Rutinas</button>
       <button class="tab" type="button" data-view="settings" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Ajustes</button>
     </div>
@@ -1256,7 +1572,9 @@ function showView(name) {
   document.querySelectorAll('.tab').forEach((tab) => {
     tab.setAttribute('aria-current', tab.dataset.view === name ? 'page' : 'false');
   });
-  if (name !== 'home' && cameraOpen) setCameraOpen(false);
+  if (name !== 'printer' && cameraOpen) setCameraOpen(false);
+  if (name === 'printer') startPrinterLive();
+  else stopPrinterLive();
   if (name === 'settings') showSettingsPage('settings-root');
 }
 
@@ -1265,6 +1583,7 @@ function showSettingsPage(id) {
     page.hidden = page.id !== id;
   });
   if (id === 'settings-camera') loadCameraUrlField();
+  if (id === 'settings-printer') loadPrinterUrlField();
   if (id === 'settings-firmware') refreshOta();
 }
 
@@ -2189,6 +2508,634 @@ function saveCameraUrl() {
   if (cameraOpen) connectCamera();
 }
 
+const PRINTER_URL_KEY = 'homeMoonrakerUrl';
+const PRINTER_DEFAULT_URL = 'http://192.168.0.6:7125';
+const PRINTER_OBJECTS = {
+  print_stats: null,
+  virtual_sdcard: null,
+  pause_resume: null,
+  display_status: null,
+  gcode_move: null,
+  exclude_object: null
+};
+const PRINTER_STATE_ES = {
+  standby: 'En espera',
+  ready: 'Lista',
+  printing: 'Imprimiendo',
+  paused: 'Pausada',
+  complete: 'Completada',
+  cancelled: 'Cancelada',
+  canceled: 'Cancelada',
+  error: 'Error'
+};
+const BED_MM = 325;
+let printerLive = false;
+let printerConnected = false;
+let printerFresh = false;
+let printerBusy = false;
+let printerStatus = {};
+let printerWs = null;
+let printerWsId = 1;
+let printerReconnectTimer = null;
+let printerPendingExclude = null;
+let partsOpen = false;
+let selectedPartName = null;
+let confirmAction = null;
+
+function normalizePrinterUrl(value) {
+  return String(value || '').trim().replace(/\/$/, '');
+}
+
+function getPrinterUrl() {
+  try {
+    const saved = normalizePrinterUrl(localStorage.getItem(PRINTER_URL_KEY) || '');
+    if (saved) return saved;
+  } catch (e) {}
+  return PRINTER_DEFAULT_URL;
+}
+
+function printerWsUrl(httpBase) {
+  try {
+    const u = new URL(httpBase);
+    u.protocol = u.protocol === 'https:' ? 'wss:' : 'ws:';
+    u.pathname = '/websocket';
+    u.search = '';
+    u.hash = '';
+    return u.toString();
+  } catch (e) {
+    return '';
+  }
+}
+
+function loadPrinterUrlField() {
+  setFieldValue('printer-url', getPrinterUrl(), true);
+  dirtyFields.delete('printer-url');
+  setSaveButtonState('save-printer', 'idle');
+}
+
+function savePrinterUrl() {
+  const input = document.getElementById('printer-url');
+  if (!input || !input.reportValidity()) return;
+  const url = normalizePrinterUrl(input.value);
+  if (!url) {
+    input.focus();
+    return;
+  }
+  try {
+    localStorage.setItem(PRINTER_URL_KEY, url);
+  } catch (e) {
+    setStatus('No se pudo guardar la URL');
+    showSaveFeedback('No se pudo guardar la URL', true);
+    return;
+  }
+  input.value = url;
+  dirtyFields.delete('printer-url');
+  setSaveButtonState('save-printer', 'saved');
+  setStatus('URL de impresora guardada');
+  showSaveFeedback('✓ Impresora guardada');
+  if (printerLive) {
+    stopPrinterLive();
+    startPrinterLive();
+  }
+}
+
+function deepMerge(target, source) {
+  if (!source || typeof source !== 'object') return target;
+  Object.keys(source).forEach((key) => {
+    const value = source[key];
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      if (!target[key] || typeof target[key] !== 'object' || Array.isArray(target[key])) target[key] = {};
+      deepMerge(target[key], value);
+    } else {
+      target[key] = value;
+    }
+  });
+  return target;
+}
+
+function formatDuration(seconds) {
+  const total = Math.max(0, Math.round(+seconds || 0));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  if (h > 0) return h + ' h ' + String(m).padStart(2, '0') + ' min';
+  if (m > 0) return m + ' min ' + String(s).padStart(2, '0') + ' s';
+  return s + ' s';
+}
+
+function printerStateLabel(state) {
+  const key = String(state || '').toLowerCase();
+  return PRINTER_STATE_ES[key] || (state ? String(state) : 'Desconocido');
+}
+
+function isPrinterPaused() {
+  const pause = printerStatus.pause_resume || {};
+  const state = String((printerStatus.print_stats || {}).state || '').toLowerCase();
+  return !!pause.is_paused || state === 'paused';
+}
+
+function isPrinterPrintingLike() {
+  const state = String((printerStatus.print_stats || {}).state || '').toLowerCase();
+  return state === 'printing' || isPrinterPaused();
+}
+
+function setPrinterActionMsg(message, isError) {
+  const el = document.getElementById('printer-action-msg');
+  if (!el) return;
+  el.textContent = message || '';
+  el.style.color = isError ? '#ffb4a8' : '';
+}
+
+function setPartsMsg(message, isError) {
+  const el = document.getElementById('parts-msg');
+  if (!el) return;
+  el.textContent = message || '';
+  el.style.color = isError ? '#ffb4a8' : '';
+}
+
+function openConfirm(title, body, onConfirm) {
+  confirmAction = onConfirm;
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-body').textContent = body;
+  document.getElementById('confirm-sheet').hidden = false;
+}
+
+function closeConfirm() {
+  confirmAction = null;
+  document.getElementById('confirm-sheet').hidden = true;
+}
+
+function paintPrinter() {
+  const offline = document.getElementById('printer-offline');
+  const fileEl = document.getElementById('printer-file');
+  const stateEl = document.getElementById('printer-state');
+  const progressEl = document.getElementById('printer-progress');
+  const fillEl = document.getElementById('printer-progress-fill');
+  const etaEl = document.getElementById('printer-eta');
+  const elapsedEl = document.getElementById('printer-elapsed');
+  const speedEl = document.getElementById('printer-speed');
+  const filamentEl = document.getElementById('printer-filament');
+  const pauseBtn = document.getElementById('printer-pause-resume');
+  const cancelBtn = document.getElementById('printer-cancel');
+  const speedInput = document.getElementById('printer-speed-input');
+  const speedApply = document.getElementById('printer-speed-apply');
+  if (!offline || !fileEl) return;
+
+  offline.hidden = printerConnected;
+  const stats = printerStatus.print_stats || {};
+  const sd = printerStatus.virtual_sdcard || {};
+  const move = printerStatus.gcode_move || {};
+  const display = printerStatus.display_status || {};
+  const filename = stats.filename || 'Sin archivo';
+  const state = String(stats.state || '').toLowerCase();
+  const progress = Number.isFinite(+sd.progress) ? Math.max(0, Math.min(1, +sd.progress)) : null;
+  const speedFactor = Number.isFinite(+move.speed_factor) ? +move.speed_factor : null;
+  const elapsed = Number.isFinite(+stats.print_duration) ? +stats.print_duration : null;
+  const paused = isPrinterPaused();
+
+  fileEl.textContent = filename;
+  stateEl.textContent = printerConnected
+    ? printerStateLabel(state || 'standby')
+    : 'Impresora sin conexión';
+
+  if (progress == null) {
+    progressEl.textContent = '—';
+    fillEl.style.width = '0%';
+  } else {
+    const pct = Math.round(progress * 1000) / 10;
+    progressEl.textContent = (Number.isInteger(pct) ? pct.toFixed(0) : pct.toFixed(1)) + '%';
+    fillEl.style.width = Math.max(0, Math.min(100, progress * 100)) + '%';
+  }
+
+  if (elapsed == null) elapsedEl.textContent = '—';
+  else elapsedEl.textContent = formatDuration(elapsed);
+
+  if (paused) etaEl.textContent = 'En pausa';
+  else if (progress == null || progress <= 0 || elapsed == null) etaEl.textContent = 'Calculando…';
+  else etaEl.textContent = formatDuration(elapsed * (1 - progress) / progress);
+
+  if (speedFactor == null) speedEl.textContent = '—';
+  else {
+    const speedPct = Math.round(speedFactor * 100);
+    speedEl.textContent = speedPct + '%';
+    if (document.activeElement !== speedInput) speedInput.value = String(speedPct);
+  }
+
+  const showFilament = printerConnected && paused && String(display.message || '') === 'CAMBIO_FILAMENTO';
+  filamentEl.hidden = !showFilament;
+
+  const canCommand = printerConnected && printerFresh && !printerBusy;
+  const activeJob = isPrinterPrintingLike();
+  pauseBtn.disabled = !canCommand || !activeJob;
+  cancelBtn.disabled = !canCommand || !activeJob;
+  speedInput.disabled = !canCommand;
+  speedApply.disabled = !canCommand;
+  pauseBtn.textContent = paused ? 'Reanudar' : 'Pausar';
+
+  if (printerPendingExclude) {
+    const excluded = ((printerStatus.exclude_object || {}).excluded_objects) || [];
+    if (excluded.indexOf(printerPendingExclude) >= 0) {
+      setPartsMsg('Pieza excluida: ' + printerPendingExclude);
+      printerPendingExclude = null;
+    } else {
+      setPartsMsg('Exclusión pendiente…');
+    }
+  }
+
+  paintParts();
+}
+
+async function moonrakerFetch(path, options) {
+  const base = getPrinterUrl();
+  const opts = options || {};
+  const headers = Object.assign({}, opts.headers || {});
+  if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+  let response;
+  try {
+    response = await fetch(base + path, {
+      method: opts.method || 'GET',
+      headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    });
+  } catch (e) {
+    const err = new Error('No se pudo contactar Moonraker (red o CORS)');
+    err.cause = e;
+    throw err;
+  }
+  const text = await response.text();
+  let data = {};
+  try { data = text ? JSON.parse(text) : {}; }
+  catch (e) { throw new Error('Respuesta no válida de Moonraker'); }
+  if (!response.ok) {
+    const msg = (data.error && (data.error.message || data.error)) || ('HTTP ' + response.status);
+    throw new Error(String(msg));
+  }
+  if (data.error) throw new Error(data.error.message || 'Error de Moonraker');
+  return data;
+}
+
+async function loadPrinterSnapshot() {
+  const query = Object.keys(PRINTER_OBJECTS).join('&');
+  const data = await moonrakerFetch('/printer/objects/query?' + query);
+  const status = (data.result && data.result.status) || {};
+  printerStatus = {};
+  deepMerge(printerStatus, status);
+  printerConnected = true;
+  printerFresh = true;
+  paintPrinter();
+}
+
+function clearPrinterReconnect() {
+  clearTimeout(printerReconnectTimer);
+  printerReconnectTimer = null;
+}
+
+function schedulePrinterReconnect() {
+  if (!printerLive || printerReconnectTimer) return;
+  printerReconnectTimer = setTimeout(() => {
+    printerReconnectTimer = null;
+    if (printerLive) connectPrinterSocket();
+  }, 2500);
+}
+
+function markPrinterOffline(message) {
+  printerConnected = false;
+  printerFresh = false;
+  if (message) setPrinterActionMsg(message, true);
+  paintPrinter();
+}
+
+async function connectPrinterSocket() {
+  if (!printerLive) return;
+  clearPrinterReconnect();
+  if (printerWs) {
+    try { printerWs.onclose = null; printerWs.close(); } catch (e) {}
+    printerWs = null;
+  }
+
+  try {
+    await loadPrinterSnapshot();
+  } catch (e) {
+    markPrinterOffline(e.message || 'Impresora sin conexión');
+    schedulePrinterReconnect();
+    return;
+  }
+
+  const wsUrl = printerWsUrl(getPrinterUrl());
+  if (!wsUrl) {
+    markPrinterOffline('URL de Moonraker inválida');
+    return;
+  }
+
+  let ws;
+  try {
+    ws = new WebSocket(wsUrl);
+  } catch (e) {
+    markPrinterOffline('No se pudo abrir WebSocket');
+    schedulePrinterReconnect();
+    return;
+  }
+  printerWs = ws;
+
+  ws.onopen = () => {
+    if (printerWs !== ws) return;
+    printerConnected = true;
+    printerFresh = true;
+    const id = printerWsId++;
+    ws.send(JSON.stringify({
+      jsonrpc: '2.0',
+      method: 'printer.objects.subscribe',
+      params: { objects: PRINTER_OBJECTS },
+      id
+    }));
+    paintPrinter();
+  };
+
+  ws.onmessage = (event) => {
+    if (printerWs !== ws) return;
+    let msg;
+    try { msg = JSON.parse(event.data); }
+    catch (e) { return; }
+    if (msg.method === 'notify_status_update' && Array.isArray(msg.params) && msg.params[0]) {
+      deepMerge(printerStatus, msg.params[0]);
+      printerFresh = true;
+      printerConnected = true;
+      paintPrinter();
+      return;
+    }
+    if (msg.result && msg.result.status) {
+      deepMerge(printerStatus, msg.result.status);
+      printerFresh = true;
+      printerConnected = true;
+      paintPrinter();
+    }
+    if (msg.error) setPrinterActionMsg(msg.error.message || 'Error WebSocket', true);
+  };
+
+  ws.onerror = () => {};
+  ws.onclose = () => {
+    if (printerWs !== ws) return;
+    printerWs = null;
+    markPrinterOffline('Impresora sin conexión');
+    schedulePrinterReconnect();
+  };
+}
+
+function startPrinterLive() {
+  if (printerLive) return;
+  printerLive = true;
+  setPrinterActionMsg('');
+  connectPrinterSocket();
+}
+
+function stopPrinterLive() {
+  printerLive = false;
+  clearPrinterReconnect();
+  if (printerWs) {
+    try { printerWs.onclose = null; printerWs.close(); } catch (e) {}
+    printerWs = null;
+  }
+  printerConnected = false;
+  printerFresh = false;
+  paintPrinter();
+}
+
+async function runPrinterAction(action) {
+  if (printerBusy || !printerConnected || !printerFresh) return;
+  printerBusy = true;
+  paintPrinter();
+  setPrinterActionMsg('Enviando…');
+  try {
+    await action();
+    setPrinterActionMsg('');
+  } catch (e) {
+    setPrinterActionMsg(e.message || 'Error', true);
+    showSaveFeedback(e.message || 'Error', true);
+  } finally {
+    printerBusy = false;
+    paintPrinter();
+  }
+}
+
+function togglePrinterPauseResume() {
+  const paused = isPrinterPaused();
+  runPrinterAction(async () => {
+    await moonrakerFetch(paused ? '/printer/print/resume' : '/printer/print/pause', { method: 'POST', body: {} });
+  });
+}
+
+function requestPrinterCancel() {
+  if (!printerConnected || !printerFresh || printerBusy) return;
+  const name = (printerStatus.print_stats || {}).filename || 'esta impresión';
+  openConfirm('Cancelar impresión', '¿Cancelar por completo «' + name + '»?', () => {
+    closeConfirm();
+    runPrinterAction(async () => {
+      await moonrakerFetch('/printer/print/cancel', { method: 'POST', body: {} });
+    });
+  });
+}
+
+function applyPrinterSpeed() {
+  const input = document.getElementById('printer-speed-input');
+  if (!input || !input.reportValidity()) return;
+  const pct = Math.round(+input.value);
+  if (!Number.isFinite(pct) || pct < 1 || pct > 200) {
+    setPrinterActionMsg('Velocidad inválida', true);
+    return;
+  }
+  runPrinterAction(async () => {
+    await moonrakerFetch('/printer/gcode/script', {
+      method: 'POST',
+      body: { script: 'M220 S' + pct }
+    });
+  });
+}
+
+function isValidExcludeName(name) {
+  return /^[A-Za-z0-9_.\-]+$/.test(String(name || ''));
+}
+
+function getExcludeObjects() {
+  const list = ((printerStatus.exclude_object || {}).objects) || [];
+  return Array.isArray(list) ? list : [];
+}
+
+function paintParts() {
+  const tile = document.getElementById('tile-parts');
+  const extra = document.getElementById('extra-parts');
+  const openBtn = document.getElementById('open-parts');
+  const sub = document.getElementById('parts-sub');
+  const listEl = document.getElementById('parts-list');
+  const excludeBtn = document.getElementById('parts-exclude');
+  if (!tile || !extra || !openBtn || !sub || !listEl || !excludeBtn) return;
+
+  tile.classList.toggle('is-expanded', partsOpen);
+  extra.hidden = !partsOpen;
+  openBtn.setAttribute('aria-expanded', String(partsOpen));
+  sub.textContent = partsOpen ? 'Abierto' : 'Cerrado';
+
+  const objects = getExcludeObjects();
+  const excluded = ((printerStatus.exclude_object || {}).excluded_objects) || [];
+  const current = (printerStatus.exclude_object || {}).current_object || null;
+  if (selectedPartName && !objects.some((obj) => obj.name === selectedPartName)) selectedPartName = null;
+
+  listEl.innerHTML = objects.map((obj) => {
+    const name = obj.name;
+    const isExcluded = excluded.indexOf(name) >= 0;
+    const isCurrent = name === current;
+    const isSelected = name === selectedPartName;
+    const badge = isExcluded ? 'Excluida' : (isCurrent ? 'Actual' : (obj.polygon ? '' : 'Centro'));
+    return '<button class="parts-item' +
+      (isCurrent ? ' is-current' : '') +
+      (isExcluded ? ' is-excluded' : '') +
+      '" type="button" data-part="' + name + '" aria-pressed="' + isSelected + '">' +
+      '<span class="parts-name">' + name + '</span>' +
+      (badge ? '<span class="parts-badge">' + badge + '</span>' : '') +
+      '</button>';
+  }).join('') || '<p class="help">No hay piezas reportadas.</p>';
+
+  const selected = objects.find((obj) => obj.name === selectedPartName);
+  const selectedExcluded = selected && excluded.indexOf(selected.name) >= 0;
+  excludeBtn.disabled = !partsOpen || !selected || selectedExcluded || !printerConnected || !printerFresh || printerBusy || !!printerPendingExclude;
+  if (partsOpen) drawPartsMap();
+}
+
+function mmToCanvas(x, y, size) {
+  const scale = size / BED_MM;
+  return {
+    x: x * scale,
+    y: (BED_MM - y) * scale
+  };
+}
+
+function drawPartsMap() {
+  const canvas = document.getElementById('parts-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const dpr = window.devicePixelRatio || 1;
+  const cssSize = canvas.clientWidth || 325;
+  const size = Math.max(1, Math.round(cssSize * dpr));
+  if (canvas.width !== size || canvas.height !== size) {
+    canvas.width = size;
+    canvas.height = size;
+  }
+  ctx.clearRect(0, 0, size, size);
+  ctx.fillStyle = 'rgba(0,0,0,0.18)';
+  ctx.fillRect(0, 0, size, size);
+
+  const objects = getExcludeObjects();
+  const excluded = ((printerStatus.exclude_object || {}).excluded_objects) || [];
+  const current = (printerStatus.exclude_object || {}).current_object || null;
+
+  objects.forEach((obj) => {
+    const name = obj.name;
+    const isExcluded = excluded.indexOf(name) >= 0;
+    const isCurrent = name === current;
+    const isSelected = name === selectedPartName;
+    let fill = 'rgba(196,164,132,0.28)';
+    let stroke = 'rgba(243,235,227,0.55)';
+    if (isExcluded) {
+      fill = 'rgba(120,120,120,0.25)';
+      stroke = 'rgba(160,160,160,0.45)';
+    } else if (isCurrent) {
+      fill = 'rgba(95,159,114,0.35)';
+      stroke = 'rgba(95,159,114,0.9)';
+    }
+    if (isSelected) stroke = 'rgba(255,210,150,0.95)';
+
+    ctx.beginPath();
+    if (Array.isArray(obj.polygon) && obj.polygon.length >= 3) {
+      obj.polygon.forEach((pt, i) => {
+        const p = mmToCanvas(+pt[0], +pt[1], size);
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, size * 0.006);
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    } else if (Array.isArray(obj.center) && obj.center.length >= 2) {
+      const c = mmToCanvas(+obj.center[0], +obj.center[1], size);
+      const r = Math.max(6, size * 0.025);
+      ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, size * 0.006);
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    }
+  });
+}
+
+function hitTestPart(clientX, clientY) {
+  const canvas = document.getElementById('parts-canvas');
+  if (!canvas) return null;
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return null;
+  const xMm = ((clientX - rect.left) / rect.width) * BED_MM;
+  const yMm = (1 - ((clientY - rect.top) / rect.height)) * BED_MM;
+  const objects = getExcludeObjects();
+  for (let i = objects.length - 1; i >= 0; i--) {
+    const obj = objects[i];
+    if (Array.isArray(obj.polygon) && obj.polygon.length >= 3) {
+      if (pointInPolygon(xMm, yMm, obj.polygon)) return obj.name;
+    } else if (Array.isArray(obj.center) && obj.center.length >= 2) {
+      const dx = xMm - +obj.center[0];
+      const dy = yMm - +obj.center[1];
+      if ((dx * dx + dy * dy) <= 18 * 18) return obj.name;
+    }
+  }
+  return null;
+}
+
+function pointInPolygon(x, y, polygon) {
+  let inside = false;
+  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+    const xi = +polygon[i][0];
+    const yi = +polygon[i][1];
+    const xj = +polygon[j][0];
+    const yj = +polygon[j][1];
+    const intersect = ((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / ((yj - yi) || 1e-9) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function selectPart(name) {
+  selectedPartName = name || null;
+  paintParts();
+}
+
+function requestExcludeSelectedPart() {
+  const objects = getExcludeObjects();
+  const selected = objects.find((obj) => obj.name === selectedPartName);
+  if (!selected) return;
+  if (!isValidExcludeName(selected.name)) {
+    setPartsMsg('Nombre no válido para G-code', true);
+    return;
+  }
+  const excluded = ((printerStatus.exclude_object || {}).excluded_objects) || [];
+  if (excluded.indexOf(selected.name) >= 0) {
+    setPartsMsg('La pieza ya está excluida', true);
+    return;
+  }
+  openConfirm('Excluir pieza', '¿Excluir «' + selected.name + '» de la impresión?', () => {
+    closeConfirm();
+    runPrinterAction(async () => {
+      printerPendingExclude = selected.name;
+      setPartsMsg('Exclusión pendiente…');
+      paintParts();
+      await moonrakerFetch('/printer/gcode/script', {
+        method: 'POST',
+        body: { script: 'EXCLUDE_OBJECT NAME=' + selected.name }
+      });
+    });
+  });
+}
+
 const WEATHER_CACHE_KEY = 'homeWeatherV2';
 const WEATHER_MOODS = ['neutral', 'sunny', 'partly', 'cloudy', 'rain', 'storm', 'night', 'snow'];
 const WEATHER_FETCH_MS = 30 * 60 * 1000;
@@ -2402,8 +3349,13 @@ if (lightQuery) {
 }
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) followSystemTheme();
-  if (document.hidden && cameraOpen) disconnectCamera();
-  else if (!document.hidden && cameraOpen) connectCamera();
+  if (document.hidden) {
+    if (cameraOpen) disconnectCamera();
+    if (printerLive) stopPrinterLive();
+  } else {
+    if (cameraOpen) connectCamera();
+    if (!document.getElementById('view-printer').hidden) startPrinterLive();
+  }
 });
 document.getElementById('open-camera').addEventListener('click', () => {
   setCameraOpen(!cameraOpen);
@@ -2413,6 +3365,37 @@ document.getElementById('camera-retry').addEventListener('click', () => {
 });
 document.getElementById('save-camera').addEventListener('click', saveCameraUrl);
 document.getElementById('camera-url').addEventListener('input', () => markSaveDirty('save-camera'));
+document.getElementById('save-printer').addEventListener('click', savePrinterUrl);
+document.getElementById('printer-url').addEventListener('input', () => markSaveDirty('save-printer'));
+document.getElementById('printer-pause-resume').addEventListener('click', togglePrinterPauseResume);
+document.getElementById('printer-cancel').addEventListener('click', requestPrinterCancel);
+document.getElementById('printer-speed-apply').addEventListener('click', applyPrinterSpeed);
+document.getElementById('open-parts').addEventListener('click', () => {
+  partsOpen = !partsOpen;
+  paintParts();
+});
+document.getElementById('parts-list').addEventListener('click', (event) => {
+  const item = event.target.closest('[data-part]');
+  if (!item) return;
+  selectPart(item.dataset.part);
+});
+document.getElementById('parts-canvas').addEventListener('click', (event) => {
+  const name = hitTestPart(event.clientX, event.clientY);
+  if (name) selectPart(name);
+});
+document.getElementById('parts-exclude').addEventListener('click', requestExcludeSelectedPart);
+document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+document.getElementById('confirm-ok').addEventListener('click', () => {
+  const action = confirmAction;
+  if (typeof action === 'function') action();
+  else closeConfirm();
+});
+document.getElementById('confirm-sheet').addEventListener('click', (event) => {
+  if (event.target.id === 'confirm-sheet') closeConfirm();
+});
+window.addEventListener('resize', () => {
+  if (partsOpen) drawPartsMap();
+});
 document.getElementById('alt-toggle').addEventListener('click', toggleAlternate);
 document.getElementById('alt-switch').addEventListener('click', toggleAlternate);
 document.getElementById('group-list').addEventListener('click', (event) => {
@@ -2573,10 +3556,12 @@ document.getElementById('level-box').hidden = true;
 applyTheme();
 trackFieldEdits();
 loadCameraUrlField();
+loadPrinterUrlField();
 renderSchedules();
 renderGroupTiles();
 paint();
 paintCamera();
+paintPrinter();
 
 if (isFileMode()) {
   document.getElementById('open-link').hidden = false;
