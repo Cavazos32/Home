@@ -818,6 +818,53 @@
     }
 
     .view[hidden], .settings-page[hidden] { display: none; }
+
+    .camera-frame {
+      position: relative;
+      margin-top: 0.75rem;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: color-mix(in srgb, var(--walnut-deep) 45%, transparent);
+      border: 1px solid var(--line);
+    }
+
+    .camera-frame img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      vertical-align: middle;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .camera-frame img[hidden] { display: none; }
+
+    .camera-error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      min-height: 9.5rem;
+      padding: 1.1rem var(--pad);
+      text-align: center;
+    }
+
+    .camera-error[hidden] { display: none; }
+
+    .camera-error p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .camera-error .text-btn {
+      flex: 0 0 auto;
+      min-width: 8.5rem;
+      padding: 0.55rem 1rem;
+    }
   </style>
 </head>
 <body>
@@ -890,6 +937,25 @@
       <div class="row group-actions-row">
         <button class="text-btn" type="button" id="add-group">Crear grupo</button>
       </div>
+
+      <h2 class="section-label">Cámara</h2>
+      <article class="tile" id="tile-camera">
+        <div class="tile-row">
+          <button class="tile-main" id="open-camera" type="button" aria-expanded="false" aria-controls="extra-camera">
+            <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.1l1.2-1.6A1.5 1.5 0 0 1 10 5h4a1.5 1.5 0 0 1 1.2.4L16.4 7H18.5A1.5 1.5 0 0 1 20 8.5v8A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5v-8z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12.2" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
+            <span class="tile-copy"><span class="tile-name">Cámara de impresora</span><span class="tile-sub" id="camera-sub">Cerrada</span></span>
+          </button>
+        </div>
+        <div class="tile-extra" id="extra-camera" hidden>
+          <div class="camera-frame" id="camera-frame">
+            <img id="camera-stream" alt="Cámara de impresora" hidden>
+            <div class="camera-error" id="camera-error" hidden>
+              <p>Cámara no disponible</p>
+              <button class="text-btn" id="camera-retry" type="button">Reintentar</button>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section class="group-sheet" id="group-sheet" hidden aria-labelledby="group-sheet-title">
@@ -972,6 +1038,7 @@
         <div class="panel list">
           <button class="menu-row" type="button" data-page="settings-light">Encendido <span aria-hidden="true">›</span></button>
           <button class="menu-row" type="button" data-page="settings-alternate">Modo alternado <span aria-hidden="true">›</span></button>
+          <button class="menu-row" type="button" data-page="settings-camera">Cámara <span aria-hidden="true">›</span></button>
           <button class="menu-row" type="button" data-page="settings-firmware">Firmware <span aria-hidden="true">›</span></button>
           <button class="menu-row" id="open-link" type="button" data-page="settings-link" hidden>Conexión <span aria-hidden="true">›</span></button>
         </div>
@@ -1005,6 +1072,17 @@
           <label class="field-label" for="alt-period">Tiempo de cada turno (ms)</label>
           <input class="field" id="alt-period" type="number" min="0" max="5000" step="100" value="700">
           <div class="row"><button class="primary" id="save-alternate" type="button">Guardar</button></div>
+        </div>
+      </div>
+
+      <div class="settings-page" id="settings-camera" hidden>
+        <div class="panel">
+          <button class="back" type="button">‹ Ajustes</button>
+          <h2 class="subhead">Cámara de impresora</h2>
+          <p class="help">Stream MJPEG de la laptop. Se guarda en este dispositivo; puedes cambiar la IP sin recompilar.</p>
+          <label class="field-label" for="camera-url">URL del stream</label>
+          <input class="field" id="camera-url" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.0.8:8080/stream.mjpg" required>
+          <div class="row"><button class="primary" id="save-camera" type="button">Guardar</button></div>
         </div>
       </div>
 
@@ -1172,6 +1250,7 @@ function showView(name) {
   document.querySelectorAll('.tab').forEach((tab) => {
     tab.setAttribute('aria-current', tab.dataset.view === name ? 'page' : 'false');
   });
+  if (name !== 'home' && cameraOpen) setCameraOpen(false);
   if (name === 'settings') showSettingsPage('settings-root');
 }
 
@@ -1179,6 +1258,7 @@ function showSettingsPage(id) {
   document.querySelectorAll('.settings-page').forEach((page) => {
     page.hidden = page.id !== id;
   });
+  if (id === 'settings-camera') loadCameraUrlField();
   if (id === 'settings-firmware') refreshOta();
 }
 
@@ -1958,6 +2038,151 @@ async function saveAlternate() {
   }
 }
 
+const CAMERA_URL_KEY = 'homeCameraStreamUrl';
+const CAMERA_DEFAULT_URL = 'http://192.168.0.8:8080/stream.mjpg';
+const CAMERA_CONNECT_TIMEOUT_MS = 8000;
+let cameraOpen = false;
+let cameraConnectToken = 0;
+let cameraFailTimer = null;
+
+function normalizeCameraUrl(value) {
+  return String(value || '').trim().replace(/\/$/, '');
+}
+
+function getCameraUrl() {
+  try {
+    const saved = normalizeCameraUrl(localStorage.getItem(CAMERA_URL_KEY) || '');
+    if (saved) return saved;
+  } catch (e) {}
+  return CAMERA_DEFAULT_URL;
+}
+
+function loadCameraUrlField() {
+  setFieldValue('camera-url', getCameraUrl(), true);
+  dirtyFields.delete('camera-url');
+  setSaveButtonState('save-camera', 'idle');
+}
+
+function paintCamera() {
+  const tile = document.getElementById('tile-camera');
+  const extra = document.getElementById('extra-camera');
+  const openBtn = document.getElementById('open-camera');
+  const sub = document.getElementById('camera-sub');
+  if (!tile || !extra || !openBtn || !sub) return;
+  tile.classList.toggle('is-expanded', cameraOpen);
+  extra.hidden = !cameraOpen;
+  openBtn.setAttribute('aria-expanded', String(cameraOpen));
+  if (!cameraOpen) {
+    sub.textContent = 'Cerrada';
+    return;
+  }
+  const err = document.getElementById('camera-error');
+  sub.textContent = err && !err.hidden ? 'No disponible' : 'En vivo';
+}
+
+function showCameraError() {
+  const img = document.getElementById('camera-stream');
+  const err = document.getElementById('camera-error');
+  if (!img || !err) return;
+  clearTimeout(cameraFailTimer);
+  cameraFailTimer = null;
+  img.onload = null;
+  img.onerror = null;
+  img.removeAttribute('src');
+  img.src = '';
+  img.hidden = true;
+  err.hidden = false;
+  paintCamera();
+}
+
+function showCameraStream() {
+  const img = document.getElementById('camera-stream');
+  const err = document.getElementById('camera-error');
+  if (!img || !err) return;
+  clearTimeout(cameraFailTimer);
+  cameraFailTimer = null;
+  err.hidden = true;
+  img.hidden = false;
+  paintCamera();
+}
+
+function disconnectCamera() {
+  const img = document.getElementById('camera-stream');
+  const err = document.getElementById('camera-error');
+  cameraConnectToken++;
+  clearTimeout(cameraFailTimer);
+  cameraFailTimer = null;
+  if (img) {
+    img.onload = null;
+    img.onerror = null;
+    img.removeAttribute('src');
+    img.src = '';
+    img.hidden = true;
+  }
+  if (err) err.hidden = true;
+}
+
+function connectCamera() {
+  const img = document.getElementById('camera-stream');
+  const err = document.getElementById('camera-error');
+  if (!img || !err) return;
+  const token = ++cameraConnectToken;
+  clearTimeout(cameraFailTimer);
+  cameraFailTimer = null;
+  err.hidden = true;
+  img.hidden = true;
+  img.onload = null;
+  img.onerror = null;
+  img.removeAttribute('src');
+  img.src = '';
+
+  const url = getCameraUrl();
+  img.onload = () => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    showCameraStream();
+  };
+  img.onerror = () => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    showCameraError();
+  };
+  cameraFailTimer = setTimeout(() => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    if (img.hidden || err.hidden === false) showCameraError();
+  }, CAMERA_CONNECT_TIMEOUT_MS);
+  img.src = url;
+  paintCamera();
+}
+
+function setCameraOpen(open) {
+  cameraOpen = !!open;
+  if (cameraOpen) connectCamera();
+  else disconnectCamera();
+  paintCamera();
+}
+
+function saveCameraUrl() {
+  const input = document.getElementById('camera-url');
+  if (!input || !input.reportValidity()) return;
+  const url = normalizeCameraUrl(input.value);
+  if (!url) {
+    input.focus();
+    return;
+  }
+  try {
+    localStorage.setItem(CAMERA_URL_KEY, url);
+  } catch (e) {
+    setStatus('No se pudo guardar la URL');
+    showSaveFeedback('No se pudo guardar la URL', true);
+    return;
+  }
+  input.value = url;
+  dirtyFields.delete('camera-url');
+  setSaveButtonState('save-camera', 'saved');
+  setStatus('URL de cámara guardada');
+  showSaveFeedback('✓ Cámara guardada');
+  if (cameraOpen) connectCamera();
+}
+
 const WEATHER_CACHE_KEY = 'homeWeatherV2';
 const WEATHER_MOODS = ['neutral', 'sunny', 'partly', 'cloudy', 'rain', 'storm', 'night', 'snow'];
 const WEATHER_FETCH_MS = 30 * 60 * 1000;
@@ -2171,7 +2396,17 @@ if (lightQuery) {
 }
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) followSystemTheme();
+  if (document.hidden && cameraOpen) disconnectCamera();
+  else if (!document.hidden && cameraOpen) connectCamera();
 });
+document.getElementById('open-camera').addEventListener('click', () => {
+  setCameraOpen(!cameraOpen);
+});
+document.getElementById('camera-retry').addEventListener('click', () => {
+  if (cameraOpen) connectCamera();
+});
+document.getElementById('save-camera').addEventListener('click', saveCameraUrl);
+document.getElementById('camera-url').addEventListener('input', () => markSaveDirty('save-camera'));
 document.getElementById('alt-toggle').addEventListener('click', toggleAlternate);
 document.getElementById('alt-switch').addEventListener('click', toggleAlternate);
 document.getElementById('group-list').addEventListener('click', (event) => {
@@ -2331,9 +2566,11 @@ bindChips('action-chips', 'action');
 document.getElementById('level-box').hidden = true;
 applyTheme();
 trackFieldEdits();
+loadCameraUrlField();
 renderSchedules();
 renderGroupTiles();
 paint();
+paintCamera();
 
 if (isFileMode()) {
   document.getElementById('open-link').hidden = false;
