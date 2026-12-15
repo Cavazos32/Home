@@ -102,8 +102,14 @@
       padding:
         max(0.85rem, calc(env(safe-area-inset-top) + 0.35rem))
         max(1rem, env(safe-area-inset-right))
-        calc(var(--tabbar-h) + 1.25rem + env(safe-area-inset-bottom))
+        calc(var(--tabbar-h) + 4.5rem + env(safe-area-inset-bottom))
         max(1rem, env(safe-area-inset-left));
+    }
+
+    /* Espacio extra bajo el contenido para que Safari no tape la última sección. */
+    .view-end-spacer {
+      height: 2.5rem;
+      pointer-events: none;
     }
 
     .top {
@@ -1191,14 +1197,6 @@
       gap: 0.55rem;
     }
 
-    .gcode-list {
-      max-height: min(46vh, 22rem);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-      padding-right: 0.15rem;
-    }
-
     .gcode-upload-item,
     .gcode-item {
       display: grid;
@@ -1481,6 +1479,7 @@
           </div>
         </div>
       </div>
+      <div class="view-end-spacer" aria-hidden="true"></div>
     </section>
 
     <section class="group-sheet" id="group-sheet" hidden aria-labelledby="group-sheet-title">
@@ -1605,7 +1604,7 @@
         <div class="panel">
           <button class="back" type="button">‹ Ajustes</button>
           <h2 class="subhead">Cámara de impresora</h2>
-          <p class="help">Stream MJPEG de la laptop. Se guarda en este dispositivo; puedes cambiar la IP sin recompilar.</p>
+          <p class="help">URL del stream (p. ej. …/stream.mjpg). En iPhone Safari se usan capturas automáticas del mismo servidor porque el MJPEG queda en negro. Se guarda en este dispositivo.</p>
           <label class="field-label" for="camera-url">URL del stream</label>
           <input class="field" id="camera-url" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.0.8:8080/stream.mjpg" required>
           <div class="row"><button class="primary" id="save-camera" type="button">Guardar</button></div>
@@ -2597,11 +2596,13 @@ async function saveAlternate() {
 
 const CAMERA_URL_KEY = 'homeCameraStreamUrl';
 const CAMERA_DEFAULT_URL = 'http://192.168.0.8:8080/stream.mjpg';
-const CAMERA_CONNECT_TIMEOUT_MS = 8000;
+const CAMERA_CONNECT_TIMEOUT_MS = 10000;
+const CAMERA_SNAPSHOT_MS = 700;
 let cameraOpen = false;
 let cameraConnectToken = 0;
 let cameraFailTimer = null;
 let cameraPollTimer = null;
+let cameraMode = 'stream'; // 'stream' | 'snapshot'
 
 function normalizeCameraUrl(value) {
   return String(value || '').trim().replace(/\/$/, '');
@@ -2615,10 +2616,42 @@ function getCameraUrl() {
   return CAMERA_DEFAULT_URL;
 }
 
-function cameraStreamUrl() {
-  const base = getCameraUrl();
-  const sep = base.indexOf('?') >= 0 ? '&' : '?';
-  return base + sep + 't=' + Date.now();
+function prefersSnapshotCamera() {
+  // Safari iOS no renderiza MJPEG multipart en <img> (queda negro con "En vivo").
+  return /iP(hone|od|ad)/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    || (/Safari/.test(navigator.userAgent) && !/Chrome|CriOS|Chromium|Edg|Firefox|FxiOS/.test(navigator.userAgent));
+}
+
+function withCacheBust(url) {
+  const sep = url.indexOf('?') >= 0 ? '&' : '?';
+  return url + sep + 't=' + Date.now();
+}
+
+function cameraSnapshotCandidates(streamUrl) {
+  const raw = normalizeCameraUrl(streamUrl) || CAMERA_DEFAULT_URL;
+  const out = [];
+  const push = (u) => {
+    if (u && out.indexOf(u) < 0) out.push(u);
+  };
+  try {
+    const u = new URL(raw);
+    const origin = u.origin;
+    push(origin + '/?action=snapshot');
+    push(origin + '/snapshot');
+    push(origin + '/snapshot.jpg');
+    push(origin + '/shot.jpg');
+    if (/stream\.mjpg$/i.test(u.pathname)) {
+      push(origin + u.pathname.replace(/stream\.mjpg$/i, 'snapshot.jpg'));
+      push(origin + u.pathname.replace(/stream\.mjpg$/i, 'snapshot'));
+    }
+    if (/stream$/i.test(u.pathname)) {
+      push(origin + u.pathname.replace(/stream$/i, 'snapshot'));
+    }
+  } catch (e) {
+    push(raw.replace(/stream\.mjpg$/i, '?action=snapshot'));
+  }
+  return out.length ? out : [raw];
 }
 
 function loadCameraUrlField() {
@@ -2652,7 +2685,7 @@ function paintCamera() {
   const loading = document.getElementById('camera-loading');
   if (err && !err.hidden) sub.textContent = 'No disponible';
   else if (loading && !loading.hidden) sub.textContent = 'Conectando…';
-  else sub.textContent = 'En vivo';
+  else sub.textContent = cameraMode === 'snapshot' ? 'En vivo · fotos' : 'En vivo';
 }
 
 function showCameraError() {
@@ -2672,12 +2705,17 @@ function showCameraError() {
   paintCamera();
 }
 
-function showCameraStream() {
+function showCameraStream(keepPolling) {
   const img = document.getElementById('camera-stream');
   const err = document.getElementById('camera-error');
   const loading = document.getElementById('camera-loading');
   if (!img || !err) return;
-  clearCameraWatchers();
+  clearTimeout(cameraFailTimer);
+  cameraFailTimer = null;
+  if (!keepPolling) {
+    clearInterval(cameraPollTimer);
+    cameraPollTimer = null;
+  }
   err.hidden = true;
   if (loading) loading.hidden = true;
   img.classList.remove('is-pending');
@@ -2703,6 +2741,62 @@ function disconnectCamera() {
   if (loading) loading.hidden = true;
 }
 
+function startSnapshotCamera(img, token) {
+  cameraMode = 'snapshot';
+  const candidates = cameraSnapshotCandidates(getCameraUrl());
+  let idx = 0;
+  let okUrl = null;
+  let fails = 0;
+
+  const tick = () => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    const base = okUrl || candidates[idx % candidates.length];
+    img.onload = () => {
+      if (token !== cameraConnectToken || !cameraOpen) return;
+      okUrl = base;
+      fails = 0;
+      showCameraStream(true);
+    };
+    img.onerror = () => {
+      if (token !== cameraConnectToken || !cameraOpen) return;
+      fails += 1;
+      if (!okUrl) idx += 1;
+      if (fails >= candidates.length * 3) showCameraError();
+    };
+    img.src = withCacheBust(base);
+  };
+
+  tick();
+  cameraPollTimer = setInterval(tick, CAMERA_SNAPSHOT_MS);
+  cameraFailTimer = setTimeout(() => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    if (img.classList.contains('is-pending')) showCameraError();
+  }, CAMERA_CONNECT_TIMEOUT_MS);
+}
+
+function startStreamCamera(img, token) {
+  cameraMode = 'stream';
+  const markLive = () => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    // Safari a veces dispara onload con frame negro: pasar a snapshots.
+    if (prefersSnapshotCamera()) {
+      startSnapshotCamera(img, token);
+      return;
+    }
+    showCameraStream(false);
+  };
+  img.onload = markLive;
+  img.onerror = () => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    startSnapshotCamera(img, token);
+  };
+  cameraFailTimer = setTimeout(() => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    if (img.classList.contains('is-pending')) startSnapshotCamera(img, token);
+  }, 2500);
+  img.src = withCacheBust(getCameraUrl());
+}
+
 function connectCamera() {
   const img = document.getElementById('camera-stream');
   const err = document.getElementById('camera-error');
@@ -2716,32 +2810,11 @@ function connectCamera() {
   img.onerror = null;
   img.removeAttribute('src');
   img.src = '';
-  // Mantener el <img> en el DOM (sin display:none) para que iOS cargue el MJPEG.
   img.hidden = false;
   img.classList.add('is-pending');
 
-  const markLive = () => {
-    if (token !== cameraConnectToken || !cameraOpen) return;
-    showCameraStream();
-  };
-  img.onload = markLive;
-  img.onerror = () => {
-    if (token !== cameraConnectToken || !cameraOpen) return;
-    showCameraError();
-  };
-  cameraPollTimer = setInterval(() => {
-    if (token !== cameraConnectToken || !cameraOpen) {
-      clearInterval(cameraPollTimer);
-      cameraPollTimer = null;
-      return;
-    }
-    if (img.naturalWidth > 0) markLive();
-  }, 400);
-  cameraFailTimer = setTimeout(() => {
-    if (token !== cameraConnectToken || !cameraOpen) return;
-    if (img.classList.contains('is-pending') || err.hidden === false) showCameraError();
-  }, CAMERA_CONNECT_TIMEOUT_MS);
-  img.src = cameraStreamUrl();
+  if (prefersSnapshotCamera()) startSnapshotCamera(img, token);
+  else startStreamCamera(img, token);
   paintCamera();
 }
 
@@ -3279,7 +3352,7 @@ async function refreshGcodeList() {
       if (!keep.has(path)) gcodeSelected.delete(path);
     });
     paintGcodeList();
-    setGcodeMsg(gcodeFiles.length ? '' : 'Sin archivos todavía');
+    setGcodeMsg('');
     await Promise.all(gcodeFiles.map(async (file) => {
       await loadGcodeMetadata(file.path);
       if (token !== gcodeListToken) return;
