@@ -1,6 +1,7 @@
-"""Regenera index.h desde index.html (UTF-8), minificando para caber en flash OTA."""
+"""Regenera index.h desde index.html (UTF-8), minificando y comprimiendo gzip para OTA."""
 from __future__ import annotations
 
+import gzip
 import re
 from pathlib import Path
 
@@ -91,16 +92,36 @@ def minify_html(html: str) -> str:
     return "".join(parts).strip() + "\n"
 
 
+def emit_progmem_bytes(data: bytes, name: str, per_line: int = 20) -> str:
+    lines = [
+        f"const uint8_t {name}[] PROGMEM = {{",
+    ]
+    for i in range(0, len(data), per_line):
+        chunk = data[i : i + per_line]
+        hexes = ", ".join(f"0x{b:02x}" for b in chunk)
+        comma = "," if i + per_line < len(data) else ""
+        lines.append(f"  {hexes}{comma}")
+    lines.append("};")
+    lines.append(f"const size_t {name}_LEN = {len(data)};")
+    return "\n".join(lines) + "\n"
+
+
 html_src = (root / "index.html").read_text(encoding="utf-8")
 html = minify_html(html_src)
+html_bytes = html.encode("utf-8")
+gz = gzip.compress(html_bytes, compresslevel=9, mtime=0)
+
 header = (
     "#pragma once\n\n"
-    "// Contenido embebido de index.html (servido en / e /index.html)\n"
+    "// index.html minificado + gzip (Content-Encoding: gzip)\n"
+    "#include <stddef.h>\n"
+    "#include <stdint.h>\n"
     "#include <pgmspace.h>\n\n"
-    'const char INDEX_HTML[] PROGMEM = R"rawliteral(\n'
 )
-footer = "\n)rawliteral\";\n"
-(root / "index.h").write_text(header + html + footer, encoding="utf-8", newline="\n")
+body = emit_progmem_bytes(gz, "INDEX_HTML_GZ")
+(root / "index.h").write_text(header + body, encoding="utf-8", newline="\n")
 print(
-    f"index.h actualizado ({len(html_src.encode())} → {len(html.encode())} bytes HTML)"
+    f"index.h actualizado "
+    f"({len(html_src.encode())} → {len(html_bytes)} HTML → {len(gz)} gzip, "
+    f"ahorro {len(html_bytes) - len(gz)} bytes)"
 )

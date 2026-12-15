@@ -7,6 +7,7 @@ import asyncio
 import json
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 try:
@@ -125,6 +126,63 @@ def main() -> int:
     cancelled = http_json("GET", base + "/printer/objects/query?print_stats")
     assert_true(cancelled["result"]["status"]["print_stats"]["state"] in ("cancelled", "canceled"), "no canceló")
     print("  OK cancel")
+
+    print("GET files/list…")
+    listing = http_json("GET", base + "/server/files/list?root=gcodes")
+    assert_true(isinstance(listing["result"], list) and listing["result"], "lista vacía")
+    print("  OK list", len(listing["result"]), "archivos")
+
+    nested = "carpeta/pieza con acento.gcode"
+    enc = "/".join(urllib.parse.quote(part) for part in nested.split("/"))
+    print("GET metadata…")
+    meta = http_json("GET", base + "/server/files/metadata?filename=" + enc)
+    assert_true(meta["result"].get("estimated_time") is not None, "sin estimated_time")
+    print("  OK metadata")
+
+    print("POST upload…")
+    boundary = "----HomeTestBoundary"
+    body = (
+        f"--{boundary}\r\n"
+        'Content-Disposition: form-data; name="file"; filename="nuevo test.gcode"\r\n'
+        "Content-Type: application/octet-stream\r\n\r\n"
+        "; hello\nG28\n"
+        f"\r\n--{boundary}--\r\n"
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        base + "/server/files/upload",
+        data=body,
+        method="POST",
+        headers={
+            "Content-Type": f"multipart/form-data; boundary={boundary}",
+            "Origin": "http://192.168.0.24",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=5) as resp:
+        uploaded = json.loads(resp.read().decode("utf-8"))
+    assert_true(uploaded.get("result"), "upload sin result")
+    print("  OK upload")
+
+    print("POST print/start + M220…")
+    http_json("POST", base + "/printer/print/start?filename=" + urllib.parse.quote("nuevo test.gcode"), {})
+    http_json("POST", base + "/printer/gcode/script?script=" + urllib.parse.quote("M220 S70"), {})
+    move = http_json("GET", base + "/printer/objects/query?gcode_move&print_stats")
+    assert_true(move["result"]["status"]["print_stats"]["state"] == "printing", "no inició impresión")
+    assert_true(abs(move["result"]["status"]["gcode_move"]["speed_factor"] - 0.7) < 1e-6, "speed_factor no es 0.7")
+    print("  OK start+M220")
+
+    print("DELETE file…")
+    http_json("POST", base + "/printer/print/cancel", {})
+    del_path = "/".join(urllib.parse.quote(part) for part in "nuevo test.gcode".split("/"))
+    req = urllib.request.Request(
+        base + "/server/files/gcodes/" + del_path,
+        method="DELETE",
+        headers={"Origin": "http://192.168.0.24"},
+    )
+    with urllib.request.urlopen(req, timeout=5) as resp:
+        deleted = json.loads(resp.read().decode("utf-8"))
+    assert_true(deleted.get("result") == "ok", "delete falló")
+    print("  OK delete")
+
     print("Todas las pruebas del mock pasaron.")
     return 0
 
