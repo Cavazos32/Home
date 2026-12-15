@@ -102,14 +102,8 @@
       padding:
         max(0.85rem, calc(env(safe-area-inset-top) + 0.35rem))
         max(1rem, env(safe-area-inset-right))
-        calc(var(--tabbar-h) + 4.5rem + env(safe-area-inset-bottom))
+        calc(var(--tabbar-h) + 1.25rem + env(safe-area-inset-bottom))
         max(1rem, env(safe-area-inset-left));
-    }
-
-    /* Espacio extra bajo el contenido para que Safari no tape la última sección. */
-    .view-end-spacer {
-      height: 2.5rem;
-      pointer-events: none;
     }
 
     .top {
@@ -829,54 +823,20 @@
       position: relative;
       margin-top: 0.75rem;
       width: 100%;
-      min-height: 9.5rem;
-      max-height: min(42vh, 280px);
       border-radius: 18px;
       overflow: hidden;
       background: color-mix(in srgb, var(--walnut-deep) 45%, transparent);
       border: 1px solid var(--line);
-      -webkit-user-select: none;
-      user-select: none;
     }
-
-    .camera-loading {
-      display: grid;
-      place-items: center;
-      min-height: 9.5rem;
-      padding: 1.1rem var(--pad);
-      color: var(--muted);
-      font-size: 0.92rem;
-      text-align: center;
-    }
-
-    .camera-loading[hidden] { display: none; }
 
     .camera-frame img {
       display: block;
       width: 100%;
       max-width: 100%;
-      max-height: min(42vh, 280px);
       height: auto;
-      margin: 0 auto;
       vertical-align: middle;
       object-fit: contain;
       background: #000;
-      pointer-events: none;
-      -webkit-user-drag: none;
-      user-select: none;
-    }
-
-    /* iOS: no usar display:none mientras carga el MJPEG. */
-    .camera-frame img.is-pending {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    #tile-camera .tile-main {
-      cursor: default;
     }
 
     .camera-frame img[hidden] { display: none; }
@@ -1157,7 +1117,6 @@
       background: color-mix(in srgb, var(--walnut-deep) 28%, transparent);
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .gcode-drop.is-dragover {
@@ -1165,19 +1124,9 @@
       background: color-mix(in srgb, var(--accent) 18%, transparent);
     }
 
-    .gcode-drop strong {
-      font-size: 0.95rem;
-      font-weight: 650;
-      letter-spacing: 0.02em;
-    }
+    .gcode-drop strong { font-size: 0.95rem; font-weight: 650; }
+    .gcode-drop span { color: var(--muted); font-size: 0.82rem; line-height: 1.35; }
 
-    .gcode-drop span {
-      color: var(--muted);
-      font-size: 0.82rem;
-      line-height: 1.35;
-    }
-
-    /* No cubrir el área con <input type=file>: en iOS bloquea el scroll. */
     .gcode-drop input[type="file"] {
       position: absolute;
       width: 1px;
@@ -1192,10 +1141,7 @@
     }
 
     .gcode-upload-list,
-    .gcode-list {
-      display: grid;
-      gap: 0.55rem;
-    }
+    .gcode-list { display: grid; gap: 0.55rem; }
 
     .gcode-upload-item,
     .gcode-item {
@@ -1209,17 +1155,13 @@
       background: var(--field);
     }
 
-    .gcode-item {
-      grid-template-columns: auto auto 1fr;
-      align-items: center;
-    }
+    .gcode-item { grid-template-columns: auto auto 1fr; align-items: center; }
 
     .gcode-item input[type="checkbox"] {
       width: 1.15rem;
       height: 1.15rem;
       margin: 0;
       accent-color: var(--accent);
-      flex: 0 0 auto;
     }
 
     .gcode-thumb,
@@ -1230,7 +1172,6 @@
       border: 1px solid var(--line);
       background: color-mix(in srgb, var(--walnut-deep) 50%, transparent);
       object-fit: cover;
-      flex: 0 0 auto;
     }
 
     .gcode-thumb-ph {
@@ -1243,15 +1184,12 @@
     }
 
     .gcode-copy { min-width: 0; }
-
     .gcode-name {
       margin: 0;
       font-size: 0.92rem;
       font-weight: 650;
-      letter-spacing: 0.01em;
       overflow-wrap: anywhere;
     }
-
     .gcode-meta {
       margin: 0.25rem 0 0;
       color: var(--muted);
@@ -1267,22 +1205,15 @@
       background: color-mix(in srgb, var(--walnut-soft) 35%, transparent);
       overflow: hidden;
     }
-
     .gcode-progress > span {
       display: block;
       height: 100%;
       width: 0%;
       border-radius: inherit;
       background: linear-gradient(90deg, var(--walnut-mid), var(--accent));
-      transition: width 0.2s ease;
     }
 
-    .gcode-upload-status {
-      margin: 0.35rem 0 0;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
+    .gcode-upload-status { margin: 0.35rem 0 0; font-size: 0.78rem; color: var(--muted); }
     .gcode-upload-status.is-error { color: #ffb4a8; }
     .gcode-upload-status.is-ok { color: #9fd4ad; }
 
@@ -1291,11 +1222,8 @@
       grid-template-columns: 1fr 1fr;
       gap: 0.55rem;
     }
-
     .gcode-actions .primary,
-    .gcode-actions .text-btn {
-      min-width: 0;
-    }
+    .gcode-actions .text-btn { min-width: 0; }
 
     .gcode-empty {
       margin: 0;
@@ -1401,17 +1329,16 @@
       </div>
 
       <h2 class="section-label">Cámara</h2>
-      <article class="tile is-expanded" id="tile-camera">
+      <article class="tile" id="tile-camera">
         <div class="tile-row">
-          <div class="tile-main" id="open-camera" role="group" aria-expanded="true" aria-controls="extra-camera">
+          <button class="tile-main" id="open-camera" type="button" aria-expanded="false" aria-controls="extra-camera">
             <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.1l1.2-1.6A1.5 1.5 0 0 1 10 5h4a1.5 1.5 0 0 1 1.2.4L16.4 7H18.5A1.5 1.5 0 0 1 20 8.5v8A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5v-8z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12.2" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-            <span class="tile-copy"><span class="tile-name">Cámara de impresora</span><span class="tile-sub" id="camera-sub">En vivo</span></span>
-          </div>
+            <span class="tile-copy"><span class="tile-name">Cámara de impresora</span><span class="tile-sub" id="camera-sub">Cerrada</span></span>
+          </button>
         </div>
-        <div class="tile-extra" id="extra-camera">
+        <div class="tile-extra" id="extra-camera" hidden>
           <div class="camera-frame" id="camera-frame">
             <img id="camera-stream" alt="Cámara de impresora" hidden>
-            <div class="camera-loading" id="camera-loading" hidden>Conectando cámara…</div>
             <div class="camera-error" id="camera-error" hidden>
               <p>Cámara no disponible</p>
               <button class="text-btn" id="camera-retry" type="button">Reintentar</button>
@@ -1479,7 +1406,6 @@
           </div>
         </div>
       </div>
-      <div class="view-end-spacer" aria-hidden="true"></div>
     </section>
 
     <section class="group-sheet" id="group-sheet" hidden aria-labelledby="group-sheet-title">
@@ -1604,7 +1530,7 @@
         <div class="panel">
           <button class="back" type="button">‹ Ajustes</button>
           <h2 class="subhead">Cámara de impresora</h2>
-          <p class="help">URL del stream (p. ej. …/stream.mjpg). En iPhone Safari se usan capturas automáticas del mismo servidor porque el MJPEG queda en negro. Se guarda en este dispositivo.</p>
+          <p class="help">Stream MJPEG de la laptop. Se guarda en este dispositivo; puedes cambiar la IP sin recompilar.</p>
           <label class="field-label" for="camera-url">URL del stream</label>
           <input class="field" id="camera-url" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.0.8:8080/stream.mjpg" required>
           <div class="row"><button class="primary" id="save-camera" type="button">Guardar</button></div>
@@ -1798,12 +1724,11 @@ function showView(name) {
   document.querySelectorAll('.tab').forEach((tab) => {
     tab.setAttribute('aria-current', tab.dataset.view === name ? 'page' : 'false');
   });
+  if (name !== 'printer' && cameraOpen) setCameraOpen(false);
   if (name === 'printer') {
-    setCameraOpen(true);
     startPrinterLive();
     refreshGcodeList();
   } else {
-    if (cameraOpen) setCameraOpen(false);
     stopPrinterLive();
   }
   if (name === 'settings') showSettingsPage('settings-root');
@@ -2596,13 +2521,10 @@ async function saveAlternate() {
 
 const CAMERA_URL_KEY = 'homeCameraStreamUrl';
 const CAMERA_DEFAULT_URL = 'http://192.168.0.8:8080/stream.mjpg';
-const CAMERA_CONNECT_TIMEOUT_MS = 10000;
-const CAMERA_SNAPSHOT_MS = 700;
+const CAMERA_CONNECT_TIMEOUT_MS = 8000;
 let cameraOpen = false;
 let cameraConnectToken = 0;
 let cameraFailTimer = null;
-let cameraPollTimer = null;
-let cameraMode = 'stream'; // 'stream' | 'snapshot'
 
 function normalizeCameraUrl(value) {
   return String(value || '').trim().replace(/\/$/, '');
@@ -2616,55 +2538,10 @@ function getCameraUrl() {
   return CAMERA_DEFAULT_URL;
 }
 
-function prefersSnapshotCamera() {
-  // Safari iOS no renderiza MJPEG multipart en <img> (queda negro con "En vivo").
-  return /iP(hone|od|ad)/.test(navigator.userAgent)
-    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-    || (/Safari/.test(navigator.userAgent) && !/Chrome|CriOS|Chromium|Edg|Firefox|FxiOS/.test(navigator.userAgent));
-}
-
-function withCacheBust(url) {
-  const sep = url.indexOf('?') >= 0 ? '&' : '?';
-  return url + sep + 't=' + Date.now();
-}
-
-function cameraSnapshotCandidates(streamUrl) {
-  const raw = normalizeCameraUrl(streamUrl) || CAMERA_DEFAULT_URL;
-  const out = [];
-  const push = (u) => {
-    if (u && out.indexOf(u) < 0) out.push(u);
-  };
-  try {
-    const u = new URL(raw);
-    const origin = u.origin;
-    push(origin + '/?action=snapshot');
-    push(origin + '/snapshot');
-    push(origin + '/snapshot.jpg');
-    push(origin + '/shot.jpg');
-    if (/stream\.mjpg$/i.test(u.pathname)) {
-      push(origin + u.pathname.replace(/stream\.mjpg$/i, 'snapshot.jpg'));
-      push(origin + u.pathname.replace(/stream\.mjpg$/i, 'snapshot'));
-    }
-    if (/stream$/i.test(u.pathname)) {
-      push(origin + u.pathname.replace(/stream$/i, 'snapshot'));
-    }
-  } catch (e) {
-    push(raw.replace(/stream\.mjpg$/i, '?action=snapshot'));
-  }
-  return out.length ? out : [raw];
-}
-
 function loadCameraUrlField() {
   setFieldValue('camera-url', getCameraUrl(), true);
   dirtyFields.delete('camera-url');
   setSaveButtonState('save-camera', 'idle');
-}
-
-function clearCameraWatchers() {
-  clearTimeout(cameraFailTimer);
-  cameraFailTimer = null;
-  clearInterval(cameraPollTimer);
-  cameraPollTimer = null;
 }
 
 function paintCamera() {
@@ -2673,52 +2550,39 @@ function paintCamera() {
   const openBtn = document.getElementById('open-camera');
   const sub = document.getElementById('camera-sub');
   if (!tile || !extra || !openBtn || !sub) return;
-  // Cámara siempre desplegada en la pestaña Impresora.
-  tile.classList.add('is-expanded');
-  extra.hidden = false;
-  openBtn.setAttribute('aria-expanded', 'true');
+  tile.classList.toggle('is-expanded', cameraOpen);
+  extra.hidden = !cameraOpen;
+  openBtn.setAttribute('aria-expanded', String(cameraOpen));
   if (!cameraOpen) {
-    sub.textContent = 'En espera';
+    sub.textContent = 'Cerrada';
     return;
   }
   const err = document.getElementById('camera-error');
-  const loading = document.getElementById('camera-loading');
-  if (err && !err.hidden) sub.textContent = 'No disponible';
-  else if (loading && !loading.hidden) sub.textContent = 'Conectando…';
-  else sub.textContent = cameraMode === 'snapshot' ? 'En vivo · fotos' : 'En vivo';
+  sub.textContent = err && !err.hidden ? 'No disponible' : 'En vivo';
 }
 
 function showCameraError() {
   const img = document.getElementById('camera-stream');
   const err = document.getElementById('camera-error');
-  const loading = document.getElementById('camera-loading');
   if (!img || !err) return;
-  clearCameraWatchers();
+  clearTimeout(cameraFailTimer);
+  cameraFailTimer = null;
   img.onload = null;
   img.onerror = null;
   img.removeAttribute('src');
   img.src = '';
-  img.classList.remove('is-pending');
   img.hidden = true;
-  if (loading) loading.hidden = true;
   err.hidden = false;
   paintCamera();
 }
 
-function showCameraStream(keepPolling) {
+function showCameraStream() {
   const img = document.getElementById('camera-stream');
   const err = document.getElementById('camera-error');
-  const loading = document.getElementById('camera-loading');
   if (!img || !err) return;
   clearTimeout(cameraFailTimer);
   cameraFailTimer = null;
-  if (!keepPolling) {
-    clearInterval(cameraPollTimer);
-    cameraPollTimer = null;
-  }
   err.hidden = true;
-  if (loading) loading.hidden = true;
-  img.classList.remove('is-pending');
   img.hidden = false;
   paintCamera();
 }
@@ -2726,95 +2590,47 @@ function showCameraStream(keepPolling) {
 function disconnectCamera() {
   const img = document.getElementById('camera-stream');
   const err = document.getElementById('camera-error');
-  const loading = document.getElementById('camera-loading');
   cameraConnectToken++;
-  clearCameraWatchers();
+  clearTimeout(cameraFailTimer);
+  cameraFailTimer = null;
   if (img) {
     img.onload = null;
     img.onerror = null;
     img.removeAttribute('src');
     img.src = '';
-    img.classList.remove('is-pending');
     img.hidden = true;
   }
   if (err) err.hidden = true;
-  if (loading) loading.hidden = true;
-}
-
-function startSnapshotCamera(img, token) {
-  cameraMode = 'snapshot';
-  const candidates = cameraSnapshotCandidates(getCameraUrl());
-  let idx = 0;
-  let okUrl = null;
-  let fails = 0;
-
-  const tick = () => {
-    if (token !== cameraConnectToken || !cameraOpen) return;
-    const base = okUrl || candidates[idx % candidates.length];
-    img.onload = () => {
-      if (token !== cameraConnectToken || !cameraOpen) return;
-      okUrl = base;
-      fails = 0;
-      showCameraStream(true);
-    };
-    img.onerror = () => {
-      if (token !== cameraConnectToken || !cameraOpen) return;
-      fails += 1;
-      if (!okUrl) idx += 1;
-      if (fails >= candidates.length * 3) showCameraError();
-    };
-    img.src = withCacheBust(base);
-  };
-
-  tick();
-  cameraPollTimer = setInterval(tick, CAMERA_SNAPSHOT_MS);
-  cameraFailTimer = setTimeout(() => {
-    if (token !== cameraConnectToken || !cameraOpen) return;
-    if (img.classList.contains('is-pending')) showCameraError();
-  }, CAMERA_CONNECT_TIMEOUT_MS);
-}
-
-function startStreamCamera(img, token) {
-  cameraMode = 'stream';
-  const markLive = () => {
-    if (token !== cameraConnectToken || !cameraOpen) return;
-    // Safari a veces dispara onload con frame negro: pasar a snapshots.
-    if (prefersSnapshotCamera()) {
-      startSnapshotCamera(img, token);
-      return;
-    }
-    showCameraStream(false);
-  };
-  img.onload = markLive;
-  img.onerror = () => {
-    if (token !== cameraConnectToken || !cameraOpen) return;
-    startSnapshotCamera(img, token);
-  };
-  cameraFailTimer = setTimeout(() => {
-    if (token !== cameraConnectToken || !cameraOpen) return;
-    if (img.classList.contains('is-pending')) startSnapshotCamera(img, token);
-  }, 2500);
-  img.src = withCacheBust(getCameraUrl());
 }
 
 function connectCamera() {
   const img = document.getElementById('camera-stream');
   const err = document.getElementById('camera-error');
-  const loading = document.getElementById('camera-loading');
   if (!img || !err) return;
   const token = ++cameraConnectToken;
-  clearCameraWatchers();
+  clearTimeout(cameraFailTimer);
+  cameraFailTimer = null;
   err.hidden = true;
-  if (loading) loading.hidden = false;
+  img.hidden = true;
   img.onload = null;
   img.onerror = null;
   img.removeAttribute('src');
   img.src = '';
-  img.hidden = false;
-  img.classList.add('is-pending');
 
-  if (prefersSnapshotCamera()) startSnapshotCamera(img, token);
-  else startStreamCamera(img, token);
+  const url = getCameraUrl();
+  img.onload = () => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    showCameraStream();
+  };
+  img.onerror = () => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    showCameraError();
+  };
+  cameraFailTimer = setTimeout(() => {
+    if (token !== cameraConnectToken || !cameraOpen) return;
+    if (img.hidden || err.hidden === false) showCameraError();
+  }, CAMERA_CONNECT_TIMEOUT_MS);
+  img.src = url;
   paintCamera();
 }
 
@@ -3135,9 +2951,8 @@ async function moonrakerFetch(path, options) {
 
 function moonrakerUploadFile(file, onProgress) {
   return new Promise((resolve, reject) => {
-    const base = getPrinterUrl();
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', base + '/server/files/upload');
+    xhr.open('POST', getPrinterUrl() + '/server/files/upload');
     xhr.responseType = 'text';
     xhr.upload.onprogress = (event) => {
       if (!onProgress || !event.lengthComputable) return;
@@ -3195,10 +3010,7 @@ function formatEpochDate(epochSec) {
   const n = Number(epochSec);
   if (!Number.isFinite(n) || n <= 0) return '—';
   try {
-    return new Date(n * 1000).toLocaleString('es-MX', {
-      dateStyle: 'short',
-      timeStyle: 'short'
-    });
+    return new Date(n * 1000).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' });
   } catch (e) {
     return '—';
   }
@@ -3262,7 +3074,6 @@ function paintGcodeList() {
     const meta = gcodeMeta[path] || {};
     const item = document.createElement('label');
     item.className = 'gcode-item';
-    item.dataset.path = path;
 
     const check = document.createElement('input');
     check.type = 'checkbox';
@@ -3410,11 +3221,10 @@ async function uploadGcodeFiles(fileList) {
   setGcodeMsg('Subiendo…');
   let failed = 0;
   for (let i = 0; i < files.length; i++) {
-    const file = files[i];
     items[i].status = 'Subiendo…';
     renderUploadQueue(items);
     try {
-      await moonrakerUploadFile(file, (pct) => {
+      await moonrakerUploadFile(files[i], (pct) => {
         items[i].progress = pct;
         items[i].status = Math.round(pct * 100) + '%';
         renderUploadQueue(items);
@@ -3516,8 +3326,7 @@ function bindGcodeUi() {
   const drop = document.getElementById('gcode-drop');
   if (input) {
     input.addEventListener('change', () => {
-      const files = input.files;
-      uploadGcodeFiles(files);
+      uploadGcodeFiles(input.files);
       input.value = '';
     });
   }
@@ -4124,14 +3933,15 @@ document.addEventListener('visibilitychange', () => {
     if (cameraOpen) disconnectCamera();
     if (printerLive) stopPrinterLive();
   } else {
+    if (cameraOpen) connectCamera();
     if (!document.getElementById('view-printer').hidden) {
-      setCameraOpen(true);
       startPrinterLive();
       refreshGcodeList();
-    } else if (cameraOpen) {
-      connectCamera();
     }
   }
+});
+document.getElementById('open-camera').addEventListener('click', () => {
+  setCameraOpen(!cameraOpen);
 });
 document.getElementById('camera-retry').addEventListener('click', () => {
   if (cameraOpen) connectCamera();
