@@ -54,7 +54,14 @@ static bool serializeDocToString(JsonDocument& doc, String& out) {
 }
 
 void handleIndexPage() {
-  server.send_P(200, "text/html; charset=utf-8", INDEX_HTML);
+  server.sendHeader(F("Content-Encoding"), F("gzip"));
+  server.sendHeader(F("Cache-Control"), F("no-store"));
+  server.send_P(
+    200,
+    "text/html; charset=utf-8",
+    reinterpret_cast<PGM_P>(INDEX_HTML_GZ),
+    INDEX_HTML_GZ_LEN
+  );
 }
 
 void handleState() {
