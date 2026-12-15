@@ -80,19 +80,13 @@
 
     html {
       min-height: 100%;
-      height: 100%;
       background: var(--bg);
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
-      overflow-x: hidden;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: auto;
     }
 
     body {
       margin: 0;
-      min-height: 100%;
       min-height: 100vh;
       min-height: 100dvh;
       font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -100,9 +94,6 @@
       background:
         radial-gradient(circle at 50% -10%, var(--bg-spot), transparent 55%),
         var(--bg);
-      overflow-x: hidden;
-      overflow-y: visible;
-      touch-action: pan-y;
     }
 
     .app {
@@ -113,7 +104,6 @@
         max(1rem, env(safe-area-inset-right))
         calc(var(--tabbar-h) + 1.25rem + env(safe-area-inset-bottom))
         max(1rem, env(safe-area-inset-left));
-      overflow: visible;
     }
 
     .top {
@@ -834,11 +824,11 @@
       margin-top: 0.75rem;
       width: 100%;
       min-height: 9.5rem;
+      max-height: min(42vh, 280px);
       border-radius: 18px;
       overflow: hidden;
       background: color-mix(in srgb, var(--walnut-deep) 45%, transparent);
       border: 1px solid var(--line);
-      touch-action: pan-y;
       -webkit-user-select: none;
       user-select: none;
     }
@@ -859,14 +849,24 @@
       display: block;
       width: 100%;
       max-width: 100%;
+      max-height: min(42vh, 280px);
       height: auto;
+      margin: 0 auto;
       vertical-align: middle;
       object-fit: contain;
       background: #000;
-      touch-action: pan-y;
       pointer-events: none;
       -webkit-user-drag: none;
       user-select: none;
+    }
+
+    /* iOS: no usar display:none mientras carga el MJPEG. */
+    .camera-frame img.is-pending {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
     }
 
     #tile-camera .tile-main {
@@ -1144,14 +1144,13 @@
       display: grid;
       place-items: center;
       gap: 0.35rem;
-      min-height: 7.5rem;
+      min-height: 5.5rem;
       padding: 1rem 0.9rem;
       border-radius: 18px;
       border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, var(--line));
       background: color-mix(in srgb, var(--walnut-deep) 28%, transparent);
       text-align: center;
       cursor: pointer;
-      touch-action: pan-y;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -1172,19 +1171,32 @@
       line-height: 1.35;
     }
 
+    /* No cubrir el área con <input type=file>: en iOS bloquea el scroll. */
     .gcode-drop input[type="file"] {
       position: absolute;
-      inset: 0;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
       opacity: 0;
-      width: 100%;
-      height: 100%;
-      cursor: pointer;
+      pointer-events: none;
     }
 
     .gcode-upload-list,
     .gcode-list {
       display: grid;
       gap: 0.55rem;
+    }
+
+    .gcode-list {
+      max-height: min(46vh, 22rem);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding-right: 0.15rem;
     }
 
     .gcode-upload-item,
@@ -1410,29 +1422,6 @@
         </div>
       </article>
 
-      <div class="panel" id="printer-gcodes-panel">
-        <h2 class="subhead">Archivos G-code</h2>
-        <div class="gcode-panel">
-          <label class="gcode-drop" id="gcode-drop" for="gcode-file-input">
-            <strong>Subir .gcode</strong>
-            <span>Toca para elegir o suelta aquí (varios a la vez)</span>
-            <input id="gcode-file-input" type="file" accept=".gcode,text/x.gcode,application/octet-stream" multiple>
-          </label>
-          <div class="gcode-upload-list" id="gcode-upload-list" hidden></div>
-          <div class="gcode-actions">
-            <button class="primary" id="gcode-print" type="button" disabled>Imprimir</button>
-            <button class="text-btn danger" id="gcode-delete" type="button" disabled>Borrar</button>
-          </div>
-          <div class="row" style="padding:0">
-            <button class="text-btn" id="gcode-refresh" type="button">Actualizar lista</button>
-          </div>
-          <p class="help" id="gcode-msg"></p>
-          <div class="gcode-list" id="gcode-list">
-            <p class="gcode-empty" id="gcode-empty">Sin archivos todavía</p>
-          </div>
-        </div>
-      </div>
-
       <div class="panel" id="printer-controls-panel">
         <h2 class="subhead">Controles</h2>
         <div class="printer-controls">
@@ -1469,6 +1458,29 @@
           </div>
         </div>
       </article>
+
+      <div class="panel" id="printer-gcodes-panel">
+        <h2 class="subhead">Archivos G-code</h2>
+        <div class="gcode-panel">
+          <label class="gcode-drop" id="gcode-drop" for="gcode-file-input">
+            <strong>Subir .gcode</strong>
+            <span>Toca para elegir o suelta aquí (varios a la vez)</span>
+            <input id="gcode-file-input" type="file" accept=".gcode,text/x.gcode,application/octet-stream" multiple>
+          </label>
+          <div class="gcode-upload-list" id="gcode-upload-list" hidden></div>
+          <div class="gcode-actions">
+            <button class="primary" id="gcode-print" type="button" disabled>Imprimir</button>
+            <button class="text-btn danger" id="gcode-delete" type="button" disabled>Borrar</button>
+          </div>
+          <div class="row" style="padding:0">
+            <button class="text-btn" id="gcode-refresh" type="button">Actualizar lista</button>
+          </div>
+          <p class="help" id="gcode-msg"></p>
+          <div class="gcode-list" id="gcode-list">
+            <p class="gcode-empty" id="gcode-empty">Sin archivos todavía</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="group-sheet" id="group-sheet" hidden aria-labelledby="group-sheet-title">
@@ -2589,6 +2601,7 @@ const CAMERA_CONNECT_TIMEOUT_MS = 8000;
 let cameraOpen = false;
 let cameraConnectToken = 0;
 let cameraFailTimer = null;
+let cameraPollTimer = null;
 
 function normalizeCameraUrl(value) {
   return String(value || '').trim().replace(/\/$/, '');
@@ -2602,10 +2615,23 @@ function getCameraUrl() {
   return CAMERA_DEFAULT_URL;
 }
 
+function cameraStreamUrl() {
+  const base = getCameraUrl();
+  const sep = base.indexOf('?') >= 0 ? '&' : '?';
+  return base + sep + 't=' + Date.now();
+}
+
 function loadCameraUrlField() {
   setFieldValue('camera-url', getCameraUrl(), true);
   dirtyFields.delete('camera-url');
   setSaveButtonState('save-camera', 'idle');
+}
+
+function clearCameraWatchers() {
+  clearTimeout(cameraFailTimer);
+  cameraFailTimer = null;
+  clearInterval(cameraPollTimer);
+  cameraPollTimer = null;
 }
 
 function paintCamera() {
@@ -2634,12 +2660,12 @@ function showCameraError() {
   const err = document.getElementById('camera-error');
   const loading = document.getElementById('camera-loading');
   if (!img || !err) return;
-  clearTimeout(cameraFailTimer);
-  cameraFailTimer = null;
+  clearCameraWatchers();
   img.onload = null;
   img.onerror = null;
   img.removeAttribute('src');
   img.src = '';
+  img.classList.remove('is-pending');
   img.hidden = true;
   if (loading) loading.hidden = true;
   err.hidden = false;
@@ -2651,10 +2677,10 @@ function showCameraStream() {
   const err = document.getElementById('camera-error');
   const loading = document.getElementById('camera-loading');
   if (!img || !err) return;
-  clearTimeout(cameraFailTimer);
-  cameraFailTimer = null;
+  clearCameraWatchers();
   err.hidden = true;
   if (loading) loading.hidden = true;
+  img.classList.remove('is-pending');
   img.hidden = false;
   paintCamera();
 }
@@ -2664,13 +2690,13 @@ function disconnectCamera() {
   const err = document.getElementById('camera-error');
   const loading = document.getElementById('camera-loading');
   cameraConnectToken++;
-  clearTimeout(cameraFailTimer);
-  cameraFailTimer = null;
+  clearCameraWatchers();
   if (img) {
     img.onload = null;
     img.onerror = null;
     img.removeAttribute('src');
     img.src = '';
+    img.classList.remove('is-pending');
     img.hidden = true;
   }
   if (err) err.hidden = true;
@@ -2683,30 +2709,39 @@ function connectCamera() {
   const loading = document.getElementById('camera-loading');
   if (!img || !err) return;
   const token = ++cameraConnectToken;
-  clearTimeout(cameraFailTimer);
-  cameraFailTimer = null;
+  clearCameraWatchers();
   err.hidden = true;
-  img.hidden = true;
   if (loading) loading.hidden = false;
   img.onload = null;
   img.onerror = null;
   img.removeAttribute('src');
   img.src = '';
+  // Mantener el <img> en el DOM (sin display:none) para que iOS cargue el MJPEG.
+  img.hidden = false;
+  img.classList.add('is-pending');
 
-  const url = getCameraUrl();
-  img.onload = () => {
+  const markLive = () => {
     if (token !== cameraConnectToken || !cameraOpen) return;
     showCameraStream();
   };
+  img.onload = markLive;
   img.onerror = () => {
     if (token !== cameraConnectToken || !cameraOpen) return;
     showCameraError();
   };
+  cameraPollTimer = setInterval(() => {
+    if (token !== cameraConnectToken || !cameraOpen) {
+      clearInterval(cameraPollTimer);
+      cameraPollTimer = null;
+      return;
+    }
+    if (img.naturalWidth > 0) markLive();
+  }, 400);
   cameraFailTimer = setTimeout(() => {
     if (token !== cameraConnectToken || !cameraOpen) return;
-    if (img.hidden || err.hidden === false) showCameraError();
+    if (img.classList.contains('is-pending') || err.hidden === false) showCameraError();
   }, CAMERA_CONNECT_TIMEOUT_MS);
-  img.src = url;
+  img.src = cameraStreamUrl();
   paintCamera();
 }
 
