@@ -80,13 +80,19 @@
 
     html {
       min-height: 100%;
+      height: 100%;
       background: var(--bg);
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: auto;
     }
 
     body {
       margin: 0;
+      min-height: 100%;
       min-height: 100vh;
       min-height: 100dvh;
       font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -94,6 +100,9 @@
       background:
         radial-gradient(circle at 50% -10%, var(--bg-spot), transparent 55%),
         var(--bg);
+      overflow-x: hidden;
+      overflow-y: visible;
+      touch-action: pan-y;
     }
 
     .app {
@@ -104,6 +113,7 @@
         max(1rem, env(safe-area-inset-right))
         calc(var(--tabbar-h) + 1.25rem + env(safe-area-inset-bottom))
         max(1rem, env(safe-area-inset-left));
+      overflow: visible;
     }
 
     .top {
@@ -823,11 +833,27 @@
       position: relative;
       margin-top: 0.75rem;
       width: 100%;
+      min-height: 9.5rem;
       border-radius: 18px;
       overflow: hidden;
       background: color-mix(in srgb, var(--walnut-deep) 45%, transparent);
       border: 1px solid var(--line);
+      touch-action: pan-y;
+      -webkit-user-select: none;
+      user-select: none;
     }
+
+    .camera-loading {
+      display: grid;
+      place-items: center;
+      min-height: 9.5rem;
+      padding: 1.1rem var(--pad);
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    .camera-loading[hidden] { display: none; }
 
     .camera-frame img {
       display: block;
@@ -837,6 +863,14 @@
       vertical-align: middle;
       object-fit: contain;
       background: #000;
+      touch-action: pan-y;
+      pointer-events: none;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    #tile-camera .tile-main {
+      cursor: default;
     }
 
     .camera-frame img[hidden] { display: none; }
@@ -1097,6 +1131,169 @@
     .confirm-actions .primary {
       flex: 1;
     }
+
+    .gcode-panel {
+      padding: 0 var(--pad);
+      margin-top: 0.85rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .gcode-drop {
+      position: relative;
+      display: grid;
+      place-items: center;
+      gap: 0.35rem;
+      min-height: 7.5rem;
+      padding: 1rem 0.9rem;
+      border-radius: 18px;
+      border: 1.5px dashed color-mix(in srgb, var(--accent) 55%, var(--line));
+      background: color-mix(in srgb, var(--walnut-deep) 28%, transparent);
+      text-align: center;
+      cursor: pointer;
+      touch-action: pan-y;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .gcode-drop.is-dragover {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    .gcode-drop strong {
+      font-size: 0.95rem;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+    }
+
+    .gcode-drop span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .gcode-drop input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .gcode-upload-list,
+    .gcode-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .gcode-upload-item,
+    .gcode-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.65rem;
+      align-items: start;
+      padding: 0.7rem 0.75rem;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--field);
+    }
+
+    .gcode-item {
+      grid-template-columns: auto auto 1fr;
+      align-items: center;
+    }
+
+    .gcode-item input[type="checkbox"] {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin: 0;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .gcode-thumb,
+    .gcode-thumb-ph {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--walnut-deep) 50%, transparent);
+      object-fit: cover;
+      flex: 0 0 auto;
+    }
+
+    .gcode-thumb-ph {
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .gcode-copy { min-width: 0; }
+
+    .gcode-name {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      overflow-wrap: anywhere;
+    }
+
+    .gcode-meta {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .gcode-progress {
+      margin-top: 0.45rem;
+      height: 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--walnut-soft) 35%, transparent);
+      overflow: hidden;
+    }
+
+    .gcode-progress > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--walnut-mid), var(--accent));
+      transition: width 0.2s ease;
+    }
+
+    .gcode-upload-status {
+      margin: 0.35rem 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .gcode-upload-status.is-error { color: #ffb4a8; }
+    .gcode-upload-status.is-ok { color: #9fd4ad; }
+
+    .gcode-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .gcode-actions .primary,
+    .gcode-actions .text-btn {
+      min-width: 0;
+    }
+
+    .gcode-empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+      padding: 0.85rem 0.5rem;
+    }
   </style>
 </head>
 <body>
@@ -1194,16 +1391,17 @@
       </div>
 
       <h2 class="section-label">Cámara</h2>
-      <article class="tile" id="tile-camera">
+      <article class="tile is-expanded" id="tile-camera">
         <div class="tile-row">
-          <button class="tile-main" id="open-camera" type="button" aria-expanded="false" aria-controls="extra-camera">
+          <div class="tile-main" id="open-camera" role="group" aria-expanded="true" aria-controls="extra-camera">
             <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.1l1.2-1.6A1.5 1.5 0 0 1 10 5h4a1.5 1.5 0 0 1 1.2.4L16.4 7H18.5A1.5 1.5 0 0 1 20 8.5v8A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5v-8z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12.2" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
-            <span class="tile-copy"><span class="tile-name">Cámara de impresora</span><span class="tile-sub" id="camera-sub">Cerrada</span></span>
-          </button>
+            <span class="tile-copy"><span class="tile-name">Cámara de impresora</span><span class="tile-sub" id="camera-sub">En vivo</span></span>
+          </div>
         </div>
-        <div class="tile-extra" id="extra-camera" hidden>
+        <div class="tile-extra" id="extra-camera">
           <div class="camera-frame" id="camera-frame">
             <img id="camera-stream" alt="Cámara de impresora" hidden>
+            <div class="camera-loading" id="camera-loading" hidden>Conectando cámara…</div>
             <div class="camera-error" id="camera-error" hidden>
               <p>Cámara no disponible</p>
               <button class="text-btn" id="camera-retry" type="button">Reintentar</button>
@@ -1211,6 +1409,29 @@
           </div>
         </div>
       </article>
+
+      <div class="panel" id="printer-gcodes-panel">
+        <h2 class="subhead">Archivos G-code</h2>
+        <div class="gcode-panel">
+          <label class="gcode-drop" id="gcode-drop" for="gcode-file-input">
+            <strong>Subir .gcode</strong>
+            <span>Toca para elegir o suelta aquí (varios a la vez)</span>
+            <input id="gcode-file-input" type="file" accept=".gcode,text/x.gcode,application/octet-stream" multiple>
+          </label>
+          <div class="gcode-upload-list" id="gcode-upload-list" hidden></div>
+          <div class="gcode-actions">
+            <button class="primary" id="gcode-print" type="button" disabled>Imprimir</button>
+            <button class="text-btn danger" id="gcode-delete" type="button" disabled>Borrar</button>
+          </div>
+          <div class="row" style="padding:0">
+            <button class="text-btn" id="gcode-refresh" type="button">Actualizar lista</button>
+          </div>
+          <p class="help" id="gcode-msg"></p>
+          <div class="gcode-list" id="gcode-list">
+            <p class="gcode-empty" id="gcode-empty">Sin archivos todavía</p>
+          </div>
+        </div>
+      </div>
 
       <div class="panel" id="printer-controls-panel">
         <h2 class="subhead">Controles</h2>
@@ -1566,9 +1787,14 @@ function showView(name) {
   document.querySelectorAll('.tab').forEach((tab) => {
     tab.setAttribute('aria-current', tab.dataset.view === name ? 'page' : 'false');
   });
-  if (name !== 'printer' && cameraOpen) setCameraOpen(false);
-  if (name === 'printer') startPrinterLive();
-  else stopPrinterLive();
+  if (name === 'printer') {
+    setCameraOpen(true);
+    startPrinterLive();
+    refreshGcodeList();
+  } else {
+    if (cameraOpen) setCameraOpen(false);
+    stopPrinterLive();
+  }
   if (name === 'settings') showSettingsPage('settings-root');
 }
 
@@ -2388,20 +2614,25 @@ function paintCamera() {
   const openBtn = document.getElementById('open-camera');
   const sub = document.getElementById('camera-sub');
   if (!tile || !extra || !openBtn || !sub) return;
-  tile.classList.toggle('is-expanded', cameraOpen);
-  extra.hidden = !cameraOpen;
-  openBtn.setAttribute('aria-expanded', String(cameraOpen));
+  // Cámara siempre desplegada en la pestaña Impresora.
+  tile.classList.add('is-expanded');
+  extra.hidden = false;
+  openBtn.setAttribute('aria-expanded', 'true');
   if (!cameraOpen) {
-    sub.textContent = 'Cerrada';
+    sub.textContent = 'En espera';
     return;
   }
   const err = document.getElementById('camera-error');
-  sub.textContent = err && !err.hidden ? 'No disponible' : 'En vivo';
+  const loading = document.getElementById('camera-loading');
+  if (err && !err.hidden) sub.textContent = 'No disponible';
+  else if (loading && !loading.hidden) sub.textContent = 'Conectando…';
+  else sub.textContent = 'En vivo';
 }
 
 function showCameraError() {
   const img = document.getElementById('camera-stream');
   const err = document.getElementById('camera-error');
+  const loading = document.getElementById('camera-loading');
   if (!img || !err) return;
   clearTimeout(cameraFailTimer);
   cameraFailTimer = null;
@@ -2410,6 +2641,7 @@ function showCameraError() {
   img.removeAttribute('src');
   img.src = '';
   img.hidden = true;
+  if (loading) loading.hidden = true;
   err.hidden = false;
   paintCamera();
 }
@@ -2417,10 +2649,12 @@ function showCameraError() {
 function showCameraStream() {
   const img = document.getElementById('camera-stream');
   const err = document.getElementById('camera-error');
+  const loading = document.getElementById('camera-loading');
   if (!img || !err) return;
   clearTimeout(cameraFailTimer);
   cameraFailTimer = null;
   err.hidden = true;
+  if (loading) loading.hidden = true;
   img.hidden = false;
   paintCamera();
 }
@@ -2428,6 +2662,7 @@ function showCameraStream() {
 function disconnectCamera() {
   const img = document.getElementById('camera-stream');
   const err = document.getElementById('camera-error');
+  const loading = document.getElementById('camera-loading');
   cameraConnectToken++;
   clearTimeout(cameraFailTimer);
   cameraFailTimer = null;
@@ -2439,17 +2674,20 @@ function disconnectCamera() {
     img.hidden = true;
   }
   if (err) err.hidden = true;
+  if (loading) loading.hidden = true;
 }
 
 function connectCamera() {
   const img = document.getElementById('camera-stream');
   const err = document.getElementById('camera-error');
+  const loading = document.getElementById('camera-loading');
   if (!img || !err) return;
   const token = ++cameraConnectToken;
   clearTimeout(cameraFailTimer);
   cameraFailTimer = null;
   err.hidden = true;
   img.hidden = true;
+  if (loading) loading.hidden = false;
   img.onload = null;
   img.onerror = null;
   img.removeAttribute('src');
@@ -2590,6 +2828,7 @@ function savePrinterUrl() {
   if (printerLive) {
     stopPrinterLive();
     startPrinterLive();
+    refreshGcodeList();
   }
 }
 
@@ -2739,20 +2978,38 @@ function paintPrinter() {
   paintParts();
 }
 
+function encodeMoonrakerPath(path) {
+  return String(path || '').split('/').map(encodeURIComponent).join('/');
+}
+
+function moonrakerCorsHint(err) {
+  const msg = (err && err.message) || '';
+  if (/CORS|Failed to fetch|NetworkError|Load failed|red o CORS/i.test(msg)) {
+    return msg + '. Si abres el panel desde otro origen, añade ese dominio en cors_domains de [authorization] en moonraker.conf.';
+  }
+  return msg;
+}
+
 async function moonrakerFetch(path, options) {
   const base = getPrinterUrl();
   const opts = options || {};
   const headers = Object.assign({}, opts.headers || {});
-  if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+  let body;
+  if (opts.formData) {
+    body = opts.formData;
+  } else if (opts.body !== undefined && opts.body !== null) {
+    if (!headers['Content-Type']) headers['Content-Type'] = 'application/json';
+    body = typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body);
+  }
   let response;
   try {
     response = await fetch(base + path, {
       method: opts.method || 'GET',
       headers,
-      body: opts.body ? JSON.stringify(opts.body) : undefined
+      body
     });
   } catch (e) {
-    const err = new Error('No se pudo contactar Moonraker (red o CORS)');
+    const err = new Error(moonrakerCorsHint({ message: 'No se pudo contactar Moonraker (red o CORS)' }));
     err.cause = e;
     throw err;
   }
@@ -2766,6 +3023,418 @@ async function moonrakerFetch(path, options) {
   }
   if (data.error) throw new Error(data.error.message || 'Error de Moonraker');
   return data;
+}
+
+function moonrakerUploadFile(file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const base = getPrinterUrl();
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', base + '/server/files/upload');
+    xhr.responseType = 'text';
+    xhr.upload.onprogress = (event) => {
+      if (!onProgress || !event.lengthComputable) return;
+      onProgress(event.loaded / event.total);
+    };
+    xhr.onload = () => {
+      let data = {};
+      try { data = xhr.responseText ? JSON.parse(xhr.responseText) : {}; }
+      catch (e) {
+        reject(new Error('Respuesta no válida de Moonraker'));
+        return;
+      }
+      if (xhr.status < 200 || xhr.status >= 300) {
+        const msg = (data.error && (data.error.message || data.error)) || ('HTTP ' + xhr.status);
+        reject(new Error(String(msg)));
+        return;
+      }
+      if (data.error) {
+        reject(new Error(data.error.message || 'Error de Moonraker'));
+        return;
+      }
+      resolve(data);
+    };
+    xhr.onerror = () => {
+      reject(new Error(moonrakerCorsHint({ message: 'No se pudo contactar Moonraker (red o CORS)' })));
+    };
+    const form = new FormData();
+    form.append('file', file, file.name);
+    xhr.send(form);
+  });
+}
+
+let gcodeFiles = [];
+let gcodeSelected = new Set();
+let gcodeMeta = {};
+let gcodeBusy = false;
+let gcodeListToken = 0;
+
+function setGcodeMsg(message, isError) {
+  const el = document.getElementById('gcode-msg');
+  if (!el) return;
+  el.textContent = message || '';
+  el.style.color = isError ? '#ffb4a8' : '';
+}
+
+function formatBytes(bytes) {
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n < 0) return '—';
+  if (n < 1024) return n + ' B';
+  if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10 * 1024 ? 1 : 0) + ' KB';
+  return (n / (1024 * 1024)).toFixed(n < 10 * 1024 * 1024 ? 1 : 0) + ' MB';
+}
+
+function formatEpochDate(epochSec) {
+  const n = Number(epochSec);
+  if (!Number.isFinite(n) || n <= 0) return '—';
+  try {
+    return new Date(n * 1000).toLocaleString('es-MX', {
+      dateStyle: 'short',
+      timeStyle: 'short'
+    });
+  } catch (e) {
+    return '—';
+  }
+}
+
+function formatEstimatedPrint(seconds) {
+  const n = Math.max(0, Math.round(Number(seconds) || 0));
+  if (!n) return null;
+  const h = Math.floor(n / 3600);
+  const m = Math.floor((n % 3600) / 60);
+  if (h <= 0) return m + ' min';
+  if (m <= 0) return h + ' h';
+  return h + ' h ' + m + ' min';
+}
+
+function gcodeBaseName(path) {
+  const parts = String(path || '').split('/');
+  return parts[parts.length - 1] || path;
+}
+
+function paintGcodeActions() {
+  const printBtn = document.getElementById('gcode-print');
+  const deleteBtn = document.getElementById('gcode-delete');
+  if (!printBtn || !deleteBtn) return;
+  const count = gcodeSelected.size;
+  printBtn.disabled = gcodeBusy || count !== 1;
+  deleteBtn.disabled = gcodeBusy || count < 1;
+}
+
+function pickLargestThumbnail(thumbs) {
+  if (!Array.isArray(thumbs) || !thumbs.length) return null;
+  let best = null;
+  let bestArea = -1;
+  thumbs.forEach((t) => {
+    if (!t || !t.relative_path) return;
+    const area = (Number(t.width) || 0) * (Number(t.height) || 0);
+    if (area >= bestArea) {
+      bestArea = area;
+      best = t;
+    }
+  });
+  return best;
+}
+
+function paintGcodeList() {
+  const list = document.getElementById('gcode-list');
+  if (!list) return;
+  list.innerHTML = '';
+  if (!gcodeFiles.length) {
+    const empty = document.createElement('p');
+    empty.className = 'gcode-empty';
+    empty.id = 'gcode-empty';
+    empty.textContent = 'Sin archivos todavía';
+    list.appendChild(empty);
+    paintGcodeActions();
+    return;
+  }
+
+  gcodeFiles.forEach((file) => {
+    const path = file.path;
+    const meta = gcodeMeta[path] || {};
+    const item = document.createElement('label');
+    item.className = 'gcode-item';
+    item.dataset.path = path;
+
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    check.checked = gcodeSelected.has(path);
+    check.addEventListener('change', () => {
+      if (check.checked) gcodeSelected.add(path);
+      else gcodeSelected.delete(path);
+      paintGcodeActions();
+    });
+
+    const thumbWrap = document.createElement('div');
+    const thumbInfo = pickLargestThumbnail(meta.thumbnails);
+    if (thumbInfo) {
+      const img = document.createElement('img');
+      img.className = 'gcode-thumb';
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = getPrinterUrl() + '/server/files/gcodes/' + encodeMoonrakerPath(thumbInfo.relative_path);
+      img.onerror = () => {
+        const ph = document.createElement('div');
+        ph.className = 'gcode-thumb-ph';
+        ph.textContent = 'GCODE';
+        img.replaceWith(ph);
+      };
+      thumbWrap.appendChild(img);
+    } else {
+      const ph = document.createElement('div');
+      ph.className = 'gcode-thumb-ph';
+      ph.textContent = 'GCODE';
+      thumbWrap.appendChild(ph);
+    }
+
+    const copy = document.createElement('div');
+    copy.className = 'gcode-copy';
+    const name = document.createElement('p');
+    name.className = 'gcode-name';
+    name.textContent = gcodeBaseName(path);
+    const metaLine = document.createElement('p');
+    metaLine.className = 'gcode-meta';
+    const bits = [formatBytes(file.size), formatEpochDate(file.modified)];
+    const eta = formatEstimatedPrint(meta.estimated_time);
+    if (eta) bits.push(eta);
+    if (meta.filament_weight_total != null && Number.isFinite(+meta.filament_weight_total)) {
+      bits.push((+meta.filament_weight_total).toFixed(1) + ' g');
+    }
+    if (meta.layer_height != null && Number.isFinite(+meta.layer_height)) {
+      bits.push((+meta.layer_height) + ' mm capa');
+    }
+    metaLine.textContent = bits.join(' · ');
+    copy.appendChild(name);
+    copy.appendChild(metaLine);
+
+    item.appendChild(check);
+    item.appendChild(thumbWrap);
+    item.appendChild(copy);
+    list.appendChild(item);
+  });
+  paintGcodeActions();
+}
+
+async function loadGcodeMetadata(path) {
+  try {
+    const data = await moonrakerFetch('/server/files/metadata?filename=' + encodeMoonrakerPath(path));
+    const result = data.result || {};
+    gcodeMeta[path] = {
+      thumbnails: result.thumbnails || [],
+      estimated_time: result.estimated_time,
+      filament_weight_total: result.filament_weight_total,
+      layer_height: result.layer_height
+    };
+  } catch (e) {
+    gcodeMeta[path] = gcodeMeta[path] || {};
+  }
+}
+
+async function refreshGcodeList() {
+  const token = ++gcodeListToken;
+  setGcodeMsg('Cargando archivos…');
+  try {
+    const data = await moonrakerFetch('/server/files/list?root=gcodes');
+    if (token !== gcodeListToken) return;
+    const rows = Array.isArray(data.result) ? data.result.slice() : [];
+    rows.sort((a, b) => (Number(b.modified) || 0) - (Number(a.modified) || 0));
+    gcodeFiles = rows.filter((row) => row && row.path);
+    const keep = new Set(gcodeFiles.map((f) => f.path));
+    gcodeSelected.forEach((path) => {
+      if (!keep.has(path)) gcodeSelected.delete(path);
+    });
+    paintGcodeList();
+    setGcodeMsg(gcodeFiles.length ? '' : 'Sin archivos todavía');
+    await Promise.all(gcodeFiles.map(async (file) => {
+      await loadGcodeMetadata(file.path);
+      if (token !== gcodeListToken) return;
+      paintGcodeList();
+    }));
+  } catch (e) {
+    if (token !== gcodeListToken) return;
+    setGcodeMsg(moonrakerCorsHint(e), true);
+  }
+}
+
+function renderUploadQueue(items) {
+  const box = document.getElementById('gcode-upload-list');
+  if (!box) return;
+  box.hidden = !items.length;
+  box.innerHTML = '';
+  items.forEach((item) => {
+    const row = document.createElement('div');
+    row.className = 'gcode-upload-item';
+    const copy = document.createElement('div');
+    copy.className = 'gcode-copy';
+    copy.style.gridColumn = '1 / -1';
+    const name = document.createElement('p');
+    name.className = 'gcode-name';
+    name.textContent = item.name;
+    const bar = document.createElement('div');
+    bar.className = 'gcode-progress';
+    const fill = document.createElement('span');
+    fill.style.width = Math.round((item.progress || 0) * 100) + '%';
+    bar.appendChild(fill);
+    const status = document.createElement('p');
+    status.className = 'gcode-upload-status' + (item.error ? ' is-error' : item.done ? ' is-ok' : '');
+    status.textContent = item.error || item.status || '';
+    copy.appendChild(name);
+    copy.appendChild(bar);
+    copy.appendChild(status);
+    row.appendChild(copy);
+    box.appendChild(row);
+  });
+}
+
+async function uploadGcodeFiles(fileList) {
+  const files = Array.from(fileList || []).filter((f) => f && f.name);
+  if (!files.length || gcodeBusy) return;
+  gcodeBusy = true;
+  paintGcodeActions();
+  const items = files.map((file) => ({
+    name: file.name,
+    progress: 0,
+    status: 'En cola…',
+    done: false,
+    error: ''
+  }));
+  renderUploadQueue(items);
+  setGcodeMsg('Subiendo…');
+  let failed = 0;
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    items[i].status = 'Subiendo…';
+    renderUploadQueue(items);
+    try {
+      await moonrakerUploadFile(file, (pct) => {
+        items[i].progress = pct;
+        items[i].status = Math.round(pct * 100) + '%';
+        renderUploadQueue(items);
+      });
+      items[i].progress = 1;
+      items[i].done = true;
+      items[i].status = 'Listo';
+      renderUploadQueue(items);
+    } catch (e) {
+      failed += 1;
+      items[i].error = moonrakerCorsHint(e);
+      items[i].status = '';
+      renderUploadQueue(items);
+    }
+  }
+  gcodeBusy = false;
+  paintGcodeActions();
+  await refreshGcodeList();
+  if (failed) setGcodeMsg('Algunos archivos no se subieron (' + failed + ')', true);
+  else setGcodeMsg('Subida completa');
+}
+
+function selectedGcodePaths() {
+  return Array.from(gcodeSelected);
+}
+
+async function requestGcodePrint() {
+  const paths = selectedGcodePaths();
+  if (paths.length !== 1 || gcodeBusy) return;
+  const path = paths[0];
+  try {
+    const data = await moonrakerFetch('/printer/objects/query?print_stats');
+    const state = String((((data.result || {}).status || {}).print_stats || {}).state || '').toLowerCase();
+    if (state === 'printing' || state === 'paused') {
+      setGcodeMsg('La impresora está ' + (state === 'paused' ? 'en pausa' : 'imprimiendo') + '; no se puede iniciar otra.', true);
+      return;
+    }
+  } catch (e) {
+    setGcodeMsg(moonrakerCorsHint(e), true);
+    return;
+  }
+  openConfirm('Imprimir', '¿Iniciar «' + gcodeBaseName(path) + '» y dejar la velocidad en 70%?', () => {
+    closeConfirm();
+    gcodeBusy = true;
+    paintGcodeActions();
+    setGcodeMsg('Iniciando impresión…');
+    (async () => {
+      try {
+        await moonrakerFetch('/printer/print/start?filename=' + encodeMoonrakerPath(path), {
+          method: 'POST',
+          body: {}
+        });
+        await moonrakerFetch('/printer/gcode/script?script=' + encodeURIComponent('M220 S70'), {
+          method: 'POST',
+          body: {}
+        });
+        setGcodeMsg('Impresión iniciada · velocidad 70%');
+      } catch (e) {
+        setGcodeMsg(moonrakerCorsHint(e), true);
+      } finally {
+        gcodeBusy = false;
+        paintGcodeActions();
+      }
+    })();
+  });
+}
+
+function requestGcodeDelete() {
+  const paths = selectedGcodePaths();
+  if (!paths.length || gcodeBusy) return;
+  const label = paths.length === 1
+    ? '«' + gcodeBaseName(paths[0]) + '»'
+    : paths.length + ' archivos';
+  openConfirm('Borrar archivos', '¿Borrar ' + label + ' de la impresora?', () => {
+    closeConfirm();
+    gcodeBusy = true;
+    paintGcodeActions();
+    setGcodeMsg('Borrando…');
+    (async () => {
+      const errors = [];
+      for (const path of paths) {
+        try {
+          await moonrakerFetch('/server/files/gcodes/' + encodeMoonrakerPath(path), { method: 'DELETE' });
+          gcodeSelected.delete(path);
+        } catch (e) {
+          errors.push(gcodeBaseName(path) + ': ' + moonrakerCorsHint(e));
+        }
+      }
+      gcodeBusy = false;
+      await refreshGcodeList();
+      if (errors.length) setGcodeMsg(errors.join(' · '), true);
+      else setGcodeMsg('Archivos borrados');
+    })();
+  });
+}
+
+function bindGcodeUi() {
+  const input = document.getElementById('gcode-file-input');
+  const drop = document.getElementById('gcode-drop');
+  if (input) {
+    input.addEventListener('change', () => {
+      const files = input.files;
+      uploadGcodeFiles(files);
+      input.value = '';
+    });
+  }
+  if (drop) {
+    ['dragenter', 'dragover'].forEach((type) => {
+      drop.addEventListener(type, (event) => {
+        event.preventDefault();
+        drop.classList.add('is-dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach((type) => {
+      drop.addEventListener(type, (event) => {
+        event.preventDefault();
+        if (type === 'dragleave' && drop.contains(event.relatedTarget)) return;
+        drop.classList.remove('is-dragover');
+      });
+    });
+    drop.addEventListener('drop', (event) => {
+      const files = event.dataTransfer && event.dataTransfer.files;
+      if (files && files.length) uploadGcodeFiles(files);
+    });
+  }
+  document.getElementById('gcode-refresh').addEventListener('click', () => refreshGcodeList());
+  document.getElementById('gcode-print').addEventListener('click', requestGcodePrint);
+  document.getElementById('gcode-delete').addEventListener('click', requestGcodeDelete);
 }
 
 async function loadPrinterSnapshot() {
@@ -3347,12 +4016,14 @@ document.addEventListener('visibilitychange', () => {
     if (cameraOpen) disconnectCamera();
     if (printerLive) stopPrinterLive();
   } else {
-    if (cameraOpen) connectCamera();
-    if (!document.getElementById('view-printer').hidden) startPrinterLive();
+    if (!document.getElementById('view-printer').hidden) {
+      setCameraOpen(true);
+      startPrinterLive();
+      refreshGcodeList();
+    } else if (cameraOpen) {
+      connectCamera();
+    }
   }
-});
-document.getElementById('open-camera').addEventListener('click', () => {
-  setCameraOpen(!cameraOpen);
 });
 document.getElementById('camera-retry').addEventListener('click', () => {
   if (cameraOpen) connectCamera();
@@ -3364,6 +4035,7 @@ document.getElementById('printer-url').addEventListener('input', () => markSaveD
 document.getElementById('printer-pause-resume').addEventListener('click', togglePrinterPauseResume);
 document.getElementById('printer-cancel').addEventListener('click', requestPrinterCancel);
 document.getElementById('printer-speed-apply').addEventListener('click', applyPrinterSpeed);
+bindGcodeUi();
 document.getElementById('open-parts').addEventListener('click', () => {
   partsOpen = !partsOpen;
   paintParts();

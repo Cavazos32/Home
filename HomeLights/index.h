@@ -18,8 +18,8 @@ document.documentElement.dataset.themePref = pref;
 document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 document.getElementById('meta-theme-color').content = dark ? '#1f1613' : '#f5ede6';
 })();</script>
-<style>:root{--walnut-deep:#2e1f1b;--walnut-mid:#5e4b43;--walnut-soft:#7a655c;--text:#f3ebe3;--muted:rgba(243,235,227,0.58);--bg:#1f1613;--bg-spot:rgba(94,75,67,0.22);--card:linear-gradient(135deg,var(--walnut-deep) 0%,var(--walnut-mid) 100%);--card-solid:#3d2e28;--card-border:rgba(255,255,255,0.1);--surface-shadow:0 14px 32px rgba(0,0,0,0.38);--surface-inset:inset 0 1px 0 rgba(255,255,255,0.1);--cuna-on:linear-gradient(135deg,#6b5348 0%,#9a7b6a 100%);--setup-on:linear-gradient(135deg,#5e4b43 0%,#8a7468 100%);--group-on:linear-gradient(135deg,#7a5a42 0%,#b0896a 100%);--on-text:#f8f0e8;--nav:rgba(31,22,19,0.94);--field:rgba(0,0,0,0.22);--line:rgba(255,255,255,0.1);--accent:#c4a484;--switch-off:#4a3b35;--pill-radius:999px;--pad:1rem;--gap:0.5rem;--tabbar-h:64px;color-scheme:dark}html[data-theme="light"]{--walnut-deep:#e8ddd4;--walnut-mid:#d4c4b8;--walnut-soft:#c9b8ab;--text:#3d2f28;--muted:rgba(61,47,40,0.58);--bg:#f5ede6;--bg-spot:rgba(212,196,184,0.45);--card:linear-gradient(135deg,#faf4ee 0%,#e8ddd4 100%);--card-solid:#f0e6dc;--card-border:rgba(61,47,40,0.1);--surface-shadow:0 12px 28px rgba(94,75,67,0.14);--surface-inset:inset 0 1px 0 rgba(255,255,255,0.85);--cuna-on:linear-gradient(135deg,#eadfce 0%,#dcc9b8 100%);--setup-on:linear-gradient(135deg,#e3d6c9 0%,#d2c0b0 100%);--group-on:linear-gradient(135deg,#ecdcc8 0%,#d9c4a8 100%);--on-text:#3d2f28;--nav:rgba(245,237,230,0.94);--field:rgba(255,255,255,0.72);--line:rgba(61,47,40,0.12);--accent:#9a7358;--switch-off:#cbbfb4;color-scheme:light}*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{min-height:100%;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;min-height:100vh;min-height:100dvh;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 50% -10%,var(--bg-spot),transparent 55%),var(--bg)}.app{width:min(440px,100%);margin:0 auto;padding:max(0.85rem,calc(env(safe-area-inset-top)+0.35rem)) max(1rem,env(safe-area-inset-right)) calc(var(--tabbar-h)+1.25rem+env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;margin-bottom:0.35rem}h1{margin:0;font-size:1.65rem;font-weight:400;letter-spacing:0.18em;text-transform:uppercase}.status{margin:0;color:var(--muted);font-size:0.82rem;line-height:1.35}.status:empty{display:none}.day-banner{position:relative;overflow:hidden;display:flex;align-items:stretch;justify-content:space-between;gap:0.75rem;min-height:88px;margin:0.75rem 0 0.25rem;padding:0.95rem 1.1rem;border:1px solid var(--card-border);border-radius:24px;background:var(--card);box-shadow:var(--surface-shadow),var(--surface-inset);transition:background 0.45s ease,color 0.35s ease,border-color 0.35s ease}.day-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,0.28),transparent 55%);pointer-events:none}.day-banner.weather-neutral::before{display:none}.weather-banner-main{position:relative;z-index:1;display:flex;align-items:center;gap:0.75rem;min-width:0}.weather-emoji{font-size:2.35rem;line-height:1;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.12))}.weather-emoji.is-hidden{visibility:hidden;width:0;margin:0;overflow:hidden}.weather-banner-copy{min-width:0}#datetime{margin:0;font-size:0.78rem;font-weight:600;line-height:1.35;letter-spacing:0.1em;text-transform:uppercase}.weather-label{margin:0.28rem 0 0;font-size:0.92rem;font-weight:500;letter-spacing:0.02em;line-height:1.25;opacity:0.92}.weather-label:empty{display:none}.weather-banner-temp{position:relative;z-index:1;display:flex;align-items:flex-start;flex:0 0 auto;font-size:2rem;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-0.04em;line-height:1}.weather-banner-temp.is-hidden{display:none}.day-banner.weather-sunny{background:linear-gradient(145deg,#47b5ff 0%,#6ec1ff 38%,#ffb347 100%);border-color:rgba(255,255,255,0.28);color:#fff}.day-banner.weather-partly{background:linear-gradient(145deg,#5eb3f6 0%,#9cc8ef 52%,#ffd27a 100%);border-color:rgba(255,255,255,0.25);color:#fff}.day-banner.weather-cloudy{background:linear-gradient(145deg,#7b8ea3 0%,#a8b5c4 55%,#c9d1da 100%);border-color:rgba(255,255,255,0.22);color:#fff}.day-banner.weather-rain{background:linear-gradient(145deg,#4a6073 0%,#5f7a92 45%,#7a95ad 100%);border-color:rgba(255,255,255,0.18);color:#fff}.day-banner.weather-storm{background:linear-gradient(145deg,#2f3447 0%,#4a3f5c 42%,#1f2435 100%);border-color:rgba(255,255,255,0.14);color:#fff}.day-banner.weather-night{background:linear-gradient(145deg,#141c33 0%,#2a3560 48%,#0f1424 100%);border-color:rgba(255,255,255,0.12);color:#eef2ff}.day-banner.weather-snow{background:linear-gradient(145deg,#dce9f8 0%,#eef4fb 55%,#f8fbff 100%);border-color:rgba(120,140,170,0.22);color:#334155}html[data-theme="light"] .day-banner.weather-sunny{background:linear-gradient(145deg,#7cc8ff 0%,#a8dcff 40%,#ffd89b 100%);color:#1e3a5f}html[data-theme="light"] .day-banner.weather-partly{background:linear-gradient(145deg,#8ec5fc 0%,#c3daf5 55%,#ffe8a3 100%);color:#1e3a5f}html[data-theme="light"] .day-banner.weather-cloudy{background:linear-gradient(145deg,#b8c4d0 0%,#d5dde6 100%);color:#2f3f4f}html[data-theme="light"] .day-banner.weather-rain{background:linear-gradient(145deg,#7a8fa3 0%,#9eb3c4 100%);color:#fff}html[data-theme="light"] .day-banner.weather-storm{background:linear-gradient(145deg,#4b5568 0%,#6b5b7a 100%);color:#fff}html[data-theme="light"] .day-banner.weather-night{background:linear-gradient(145deg,#2a3558 0%,#46548a 100%);color:#eef2ff}html[data-theme="light"] .day-banner.weather-snow{background:linear-gradient(145deg,#edf4fc 0%,#f7fbff 100%);color:#334155}.day-banner:not(.weather-neutral) #datetime{color:inherit;opacity:0.88}.icon-btn,.tab,.switch,.back,.choice,.chip,.text-btn,.primary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}.icon-btn{width:44px;height:44px;border:1px solid var(--card-border);border-radius:var(--pill-radius);background:var(--card);box-shadow:var(--surface-shadow),var(--surface-inset);display:grid;place-items:center;flex:0 0 auto}.icon-btn svg,.tab svg,.tile-icon svg{width:22px;height:22px;display:block}.icon-btn.is-on{background:var(--accent);color:var(--on-text)}.banner{margin:0.8rem 0 0;padding:0.7rem 0.85rem;border-radius:14px;background:var(--accent);color:var(--on-text);font-size:0.86rem}.banner[hidden]{display:none}.section-label{margin:1.25rem var(--pad) 0.5rem;font-size:0.68rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}.tile{background:var(--card);border:1px solid var(--card-border);border-radius:var(--pill-radius);margin-bottom:0.75rem;overflow:hidden;box-shadow:var(--surface-shadow),var(--surface-inset)}.tile.cuna.is-on{background:var(--cuna-on);color:var(--on-text);border-color:rgba(255,255,255,0.14)}.tile.setup.is-on{background:var(--setup-on);color:var(--on-text);border-color:rgba(255,255,255,0.14)}.tile.group.is-on{background:var(--group-on);color:var(--on-text);border-color:rgba(255,255,255,0.14)}.tile-row{display:flex;align-items:center;gap:0.5rem;padding-right:var(--pad)}.tile-main{flex:1;min-width:0;min-height:78px;display:flex;align-items:center;gap:0.8rem;padding:0.8rem 0 0.8rem var(--pad);border:0;background:transparent;color:inherit;text-align:left}.tile-icon{width:42px;height:42px;border-radius:var(--pill-radius);display:grid;place-items:center;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.08);flex:0 0 auto}.tile.is-on .tile-icon{background:rgba(255,255,255,0.28)}.tile-copy{min-width:0}.tile-name,.tile-sub{display:block}.tile-name{font-size:1rem;font-weight:500;letter-spacing:0.06em}.tile-sub{margin-top:0.15rem;font-size:0.8rem;opacity:0.75;overflow-wrap:anywhere}.switch{width:52px;height:32px;padding:0;border:0;border-radius:999px;background:var(--switch-off);position:relative;flex:0 0 auto}.switch:disabled{opacity:0.6}.switch::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform 0.18s ease;box-shadow:0 1px 3px rgba(0,0,0,0.35)}.switch[aria-checked="true"]{background:rgba(255,255,255,0.92)}.switch[aria-checked="true"]::after{transform:translateX(20px)}.tile.is-expanded{border-radius:28px}.tile-extra{padding:0 var(--pad) var(--pad);border-top:1px solid var(--line);margin-top:0.15rem}.tile-extra[hidden]{display:none}.tile-extra .hint{margin:0.85rem 0 0.15rem;padding:0.65rem 0.75rem;border-radius:16px;background:color-mix(in srgb,var(--walnut-soft) 14%,transparent);font-size:0.82rem;text-align:center;opacity:0.85}.brightness{margin-top:0.75rem;padding:0.75rem 0.85rem 0.55rem;border-radius:18px;background:color-mix(in srgb,var(--walnut-deep) 35%,transparent);border:1px solid var(--line);box-shadow:var(--surface-inset)}.brightness[hidden]{display:none}.brightness-head{display:flex;align-items:baseline;justify-content:space-between;gap:0.5rem;margin-bottom:0.55rem}.brightness-head .field-label{margin:0;padding:0;font-size:0.68rem;letter-spacing:0.16em}.brightness-val{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0.04em}input[type="range"].level-slider{display:block;width:100%;height:28px;margin:0;padding:0;border:0;background:transparent;-webkit-appearance:none;appearance:none;accent-color:var(--accent)}input[type="range"].level-slider::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:color-mix(in srgb,var(--walnut-soft) 45%,transparent)}input[type="range"].level-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;border:2px solid rgba(255,255,255,0.85);background:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,0.28)}input[type="range"].level-slider::-moz-range-track{height:6px;border-radius:999px;background:color-mix(in srgb,var(--walnut-soft) 45%,transparent)}input[type="range"].level-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,0.85);background:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,0.28)}.group-actions-row{padding-bottom:1rem}.group-sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:0 var(--pad) 6rem}.group-sheet .panel+.panel{margin-top:0.85rem}.group-step-list{display:flex;flex-direction:column;gap:0.65rem;padding:0 var(--pad) var(--pad)}.step-row{border:1px solid var(--line);border-radius:18px;padding:0.85rem 0.85rem 0.15rem;background:var(--field)}.step-row-head{display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;font-size:0.9rem;font-weight:650}.step-row-actions{display:flex;flex-wrap:wrap;gap:var(--gap);padding:0}.step-row-actions .chip{flex:0 0 auto;min-width:2.75rem;padding:0.45rem 0.55rem;font-size:0.88rem}.step-row .field-label{margin:0.75rem 0 0.35rem}.step-row .field-label:first-of-type{margin-top:0.55rem}.step-row .chips{padding:0}.step-row .field{width:100%;max-width:none;margin:0 0 0.85rem}.hint{margin:0;font-size:0.82rem;opacity:0.8}input[type="range"]:not(.level-slider){display:block;width:100%;height:32px;margin:0;accent-color:currentColor}.menu-row,.back{width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin:0;padding:0.85rem var(--pad);border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;text-align:left;font-size:1rem}.panel.list .menu-row:last-child{border-bottom:0}.panel{background:var(--card);border:1px solid var(--card-border);border-radius:28px;overflow:hidden;margin-bottom:0.85rem;padding-bottom:var(--pad);box-shadow:var(--surface-shadow),var(--surface-inset)}.panel.list{padding-bottom:0}.panel h2,.subhead{margin:0;padding:var(--pad) var(--pad) 0;font-size:1.15rem;line-height:1.3}.help{margin:0.3rem var(--pad) 0;color:var(--muted);font-size:0.82rem;line-height:1.4;overflow-wrap:anywhere}.field-label{display:block;margin:0.9rem var(--pad) 0.4rem;color:var(--muted);font-size:0.75rem;font-weight:650;letter-spacing:0.04em;line-height:1.3;text-transform:uppercase}.field{display:block;width:calc(100% - 2 * var(--pad));max-width:calc(100% - 2 * var(--pad));min-width:0;min-height:44px;margin:0 var(--pad);padding:0.65rem 0.8rem;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:1rem;line-height:1.25;-webkit-appearance:none;appearance:none}input[type="time"].field{min-width:0;text-align:left}input[type="time"].field::-webkit-date-and-time-value{text-align:left;margin:0}.choices,.chips,.row{display:flex;flex-wrap:wrap;gap:var(--gap);padding:0 var(--pad)}.row{padding-top:var(--pad)}.help+.choices,.help+.chips{margin-top:0.85rem}.field-label+.help{margin-top:0}.help+.menu-row{margin-top:0.85rem;border-top:1px solid var(--line)}.choice,.chip,.text-btn,.primary{min-height:44px;border-radius:var(--pill-radius);border:1px solid var(--line);background:color-mix(in srgb,var(--walnut-soft) 18%,transparent);font-size:0.92rem;letter-spacing:0.04em;box-shadow:var(--surface-inset)}.choice,.chip{flex:1 1 5rem;min-width:0;padding:0.55rem 0.4rem}.choice[aria-pressed="true"],.chip[aria-pressed="true"],.primary{background:linear-gradient(135deg,var(--walnut-deep),var(--walnut-mid));color:var(--on-text);border-color:rgba(255,255,255,0.12);font-weight:600;box-shadow:var(--surface-shadow),var(--surface-inset)}.text-btn,.primary{flex:1;padding:0.7rem 0.8rem}.text-btn.danger{color:#ffb4a8}button.is-saving{opacity:0.65}button.is-saved{background:#5f9f72;color:#fff}button.is-dirty::after{content:" ·";color:var(--accent)}.save-feedback{position:fixed;z-index:80;top:max(0.8rem,calc(env(safe-area-inset-top)+0.4rem));left:50%;width:max-content;max-width:calc(100% - 2rem);transform:translateX(-50%);margin:0;padding:0.7rem 0.9rem;border-radius:14px;background:#5f9f72;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,0.24);font-size:0.86rem;font-weight:700}.save-feedback.is-error{background:#a4473d}.save-feedback[hidden]{display:none}.routine{display:flex;align-items:center;gap:0.75rem;padding:0.9rem var(--pad);border-top:1px solid var(--line)}.routine:first-child{border-top:0}.routine>div{min-width:0}.routine-time{font-size:1.25rem;font-weight:700;letter-spacing:-0.03em}.routine-detail{color:var(--muted);font-size:0.82rem;margin-top:0.15rem;overflow-wrap:anywhere}.routine button{flex:0 0 auto;margin-left:auto;min-width:44px;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:inherit;font-size:1.3rem}.empty{margin:0;padding:var(--pad);color:var(--muted)}.dirty-bar{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.8rem;padding:0.7rem 0.8rem;border-radius:16px;background:var(--accent);color:var(--on-text)}.dirty-bar[hidden]{display:none}.dirty-bar button{min-height:40px;border:0;border-radius:12px;background:var(--on-text);color:var(--accent);font:inherit;font-weight:700;padding:0.4rem 0.75rem}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;min-height:calc(var(--tabbar-h)+env(safe-area-inset-bottom));padding:0.35rem max(1rem,env(safe-area-inset-right)) calc(0.35rem+env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));background:var(--nav);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}.tabbar-inner{width:min(440px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}.tab{min-height:52px;border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15rem;font-size:0.68rem;font-weight:650}.tab[aria-current="page"]{color:var(--text)}button:focus-visible,.field:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.view[hidden],.settings-page[hidden]{display:none}.camera-frame{position:relative;margin-top:0.75rem;width:100%;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--walnut-deep) 45%,transparent);border:1px solid var(--line)}.camera-frame img{display:block;width:100%;max-width:100%;height:auto;vertical-align:middle;object-fit:contain;background:#000}.camera-frame img[hidden]{display:none}.camera-error{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;min-height:9.5rem;padding:1.1rem var(--pad);text-align:center}.camera-error[hidden]{display:none}.camera-error p{margin:0;color:var(--muted);font-size:0.92rem}.camera-error .text-btn{flex:0 0 auto;min-width:8.5rem;padding:0.55rem 1rem}.printer-status{display:grid;gap:0.7rem;padding:0 var(--pad);margin-top:0.85rem}.printer-file{margin:0;font-size:0.95rem;font-weight:600;letter-spacing:0.02em;overflow-wrap:anywhere}.printer-state{margin:0;color:var(--muted);font-size:0.86rem}.printer-progress{display:grid;gap:0.45rem}.printer-progress-bar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--walnut-soft) 35%,transparent);overflow:hidden}.printer-progress-bar>span{display:block;height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,var(--walnut-mid),var(--accent));transition:width 0.35s ease}.printer-meta{display:grid;grid-template-columns:1fr 1fr;gap:0.55rem 0.75rem}.printer-meta div{min-width:0;padding:0.55rem 0.65rem;border-radius:14px;background:var(--field);border:1px solid var(--line)}.printer-meta .label{display:block;color:var(--muted);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.2rem}.printer-meta .value{display:block;font-size:0.98rem;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.printer-alert{margin:0;padding:0.7rem 0.8rem;border-radius:14px;background:color-mix(in srgb,#c47a52 35%,transparent);border:1px solid color-mix(in srgb,#c47a52 45%,var(--line));font-size:0.86rem;font-weight:650}.printer-alert[hidden]{display:none}.printer-offline{margin:0.85rem var(--pad) 0;padding:0.75rem 0.85rem;border-radius:14px;background:color-mix(in srgb,#a4473d 28%,transparent);border:1px solid color-mix(in srgb,#a4473d 40%,var(--line));color:var(--text);font-size:0.88rem;font-weight:650}.printer-offline[hidden]{display:none}.printer-controls{display:grid;gap:0.65rem;padding:0 var(--pad);margin-top:0.85rem}.printer-controls .row{padding:0}.speed-row{display:grid;grid-template-columns:1fr auto;gap:0.55rem;align-items:end}.speed-row .field{width:100%;max-width:none;margin:0}.speed-row .primary{flex:0 0 auto;min-width:5.5rem}.parts-map-wrap{padding:0 var(--pad) var(--pad);margin-top:0.75rem}.parts-canvas-shell{width:100%;max-width:100%;aspect-ratio:1 / 1;border-radius:18px;border:1px solid var(--line);background:linear-gradient(to right,color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1px) 0 0 / 12.5% 12.5%,linear-gradient(to bottom,color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1px) 0 0 / 12.5% 12.5%,color-mix(in srgb,var(--walnut-deep) 40%,transparent);overflow:hidden;touch-action:manipulation}#parts-canvas{display:block;width:100%;height:100%}.parts-list{display:grid;gap:0.45rem;margin-top:0.75rem}.parts-item{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;width:100%;min-height:44px;padding:0.55rem 0.75rem;border-radius:14px;border:1px solid var(--line);background:var(--field);color:inherit;font:inherit;text-align:left}.parts-item[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent)}.parts-item.is-current .parts-name{color:var(--accent)}.parts-item.is-excluded{opacity:0.55}.parts-badge{flex:0 0 auto;font-size:0.72rem;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase}.confirm-sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;padding:1rem;background:rgba(0,0,0,0.45)}.confirm-sheet[hidden]{display:none}.confirm-card{width:min(420px,100%);margin-bottom:max(0.5rem,env(safe-area-inset-bottom));padding:var(--pad);border-radius:22px;background:var(--card-solid);border:1px solid var(--card-border);box-shadow:var(--surface-shadow)}.confirm-card h2{margin:0;font-size:1.1rem}.confirm-card p{margin:0.55rem 0 0;color:var(--muted);font-size:0.9rem;overflow-wrap:anywhere}.confirm-actions{display:flex;gap:0.55rem;margin-top:1rem}.confirm-actions .text-btn,.confirm-actions .primary{flex:1}</style>
-</head><body><div class="app"><header class="top"><h1>Home</h1><button class="icon-btn" id="alt-toggle" type="button" aria-pressed="false" aria-label="Activar modo alternado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-2.5-2.5M17 17H6l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header><div class="day-banner weather-neutral" id="day-banner" aria-label="Fecha y clima"><div class="weather-banner-main"><span class="weather-emoji is-hidden" id="weather-emoji" aria-hidden="true"></span><div class="weather-banner-copy"><p id="datetime">Conectando…</p><p class="weather-label" id="weather-label"></p></div></div><div class="weather-banner-temp is-hidden" id="weather-temp-wrap" aria-hidden="true"><span id="weather-temp"></span></div></div><p id="status" class="status" role="status"></p><p id="save-feedback" class="save-feedback" role="status" hidden></p><p id="alt-banner" class="banner" hidden>Modo alternado activo: Cunero y Setup se encienden por turnos.</p><section class="view" id="view-home"><h2 class="section-label">Zonas</h2><article class="tile cuna" id="tile-cuna"><div class="tile-row"><button class="tile-main" id="open-cuna" type="button" aria-expanded="false" aria-controls="extra-cuna"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10V7.5A1.5 1.5 0 0 1 6.5 6H8M19 10V7.5A1.5 1.5 0 0 0 17.5 6H16M4 10h16M7 10v7M17 10v7M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="tile-copy"><span class="tile-name">Cunero</span><span class="tile-sub" id="cuna-sub">Apagado</span></span></button><button class="switch" id="switch-cuna" type="button" role="switch" aria-checked="false" aria-label="Cunero"></button></div><div class="tile-extra" id="extra-cuna" hidden><p class="hint" id="hint-cuna">Enciende la zona para ajustar el brillo.</p><div class="brightness" id="brightness-cuna" hidden><div class="brightness-head"><label class="field-label" for="level-cuna">Brillo</label><span class="brightness-val" id="level-cuna-val" aria-hidden="true">50%</span></div><input class="level-slider" id="level-cuna" type="range" min="1" max="100" value="50" aria-valuemin="1" aria-valuemax="100" aria-label="Brillo Cunero"></div></div></article><article class="tile setup" id="tile-setup"><div class="tile-row"><button class="tile-main" id="open-setup" type="button" aria-expanded="false" aria-controls="extra-setup"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14h16M6 14V8h12v6M8 18v-4M16 18v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tile-copy"><span class="tile-name">Setup</span><span class="tile-sub" id="setup-sub">Apagado</span></span></button><button class="switch" id="switch-setup" type="button" role="switch" aria-checked="false" aria-label="Setup"></button></div><div class="tile-extra" id="extra-setup" hidden><p class="hint" id="hint-setup">Enciende la zona para ajustar el brillo.</p><div class="brightness" id="brightness-setup" hidden><div class="brightness-head"><label class="field-label" for="level-setup">Brillo</label><span class="brightness-val" id="level-setup-val" aria-hidden="true">50%</span></div><input class="level-slider" id="level-setup" type="range" min="1" max="100" value="50" aria-valuemin="1" aria-valuemax="100" aria-label="Brillo Setup"></div></div></article><h2 class="section-label">Grupos</h2><div id="group-list"></div><div class="row group-actions-row"><button class="text-btn" type="button" id="add-group">Crear grupo</button></div></section><section class="view" id="view-printer" hidden><h2 class="section-label">Impresora 3D</h2><p class="printer-offline" id="printer-offline" hidden>Impresora sin conexión</p><div class="panel" id="printer-status-panel"><h2 class="subhead">Estado</h2><div class="printer-status"><p class="printer-file" id="printer-file">Sin archivo</p><p class="printer-state" id="printer-state">Sin conexión</p><p class="printer-alert" id="printer-filament" hidden>Esperando cambio de filamento</p><div class="printer-progress" aria-label="Progreso de impresión"><div class="printer-progress-bar" aria-hidden="true"><span id="printer-progress-fill"></span></div><div class="printer-meta"><div><span class="label">Progreso</span><span class="value" id="printer-progress">—</span></div><div><span class="label">Restante</span><span class="value" id="printer-eta">—</span></div><div><span class="label">Transcurrido</span><span class="value" id="printer-elapsed">—</span></div><div><span class="label">Velocidad</span><span class="value" id="printer-speed">—</span></div></div></div></div></div><h2 class="section-label">Cámara</h2><article class="tile" id="tile-camera"><div class="tile-row"><button class="tile-main" id="open-camera" type="button" aria-expanded="false" aria-controls="extra-camera"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.1l1.2-1.6A1.5 1.5 0 0 1 10 5h4a1.5 1.5 0 0 1 1.2.4L16.4 7H18.5A1.5 1.5 0 0 1 20 8.5v8A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5v-8z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12.2" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="tile-copy"><span class="tile-name">Cámara de impresora</span><span class="tile-sub" id="camera-sub">Cerrada</span></span></button></div><div class="tile-extra" id="extra-camera" hidden><div class="camera-frame" id="camera-frame"><img id="camera-stream" alt="Cámara de impresora" hidden><div class="camera-error" id="camera-error" hidden><p>Cámara no disponible</p><button class="text-btn" id="camera-retry" type="button">Reintentar</button></div></div></div></article><div class="panel" id="printer-controls-panel"><h2 class="subhead">Controles</h2><div class="printer-controls"><div class="row"><button class="primary" id="printer-pause-resume" type="button" disabled>Pausar</button><button class="text-btn danger" id="printer-cancel" type="button" disabled>Cancelar</button></div><label class="field-label" for="printer-speed-input">Velocidad (%)</label><div class="speed-row"><input class="field" id="printer-speed-input" type="number" min="1" max="200" step="1" value="100" inputmode="numeric" disabled><button class="primary" id="printer-speed-apply" type="button" disabled>Aplicar</button></div><p class="help" id="printer-action-msg"></p></div></div><article class="tile" id="tile-parts"><div class="tile-row"><button class="tile-main" id="open-parts" type="button" aria-expanded="false" aria-controls="extra-parts"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h7v7H4zM13 6h7v4h-7zM13 12h7v6h-7zM4 15h7v3H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="tile-copy"><span class="tile-name">Piezas en la cama</span><span class="tile-sub" id="parts-sub">Cerrado</span></span></button></div><div class="tile-extra" id="extra-parts" hidden><div class="parts-map-wrap"><div class="parts-canvas-shell"><canvas id="parts-canvas" width="650" height="650" aria-label="Mapa de piezas 325 por 325 mm"></canvas></div><div class="parts-list" id="parts-list"></div><div class="row" style="padding:0.75rem 0 0"><button class="text-btn danger" id="parts-exclude" type="button" disabled>Excluir pieza</button></div><p class="help" id="parts-msg"></p></div></div></article></section><section class="group-sheet" id="group-sheet" hidden aria-labelledby="group-sheet-title"><form id="group-form" novalidate><div class="panel"><button class="back" type="button" id="close-group-sheet">‹ Inicio</button><h2 class="subhead" id="group-sheet-title">Grupo</h2><p class="help">Orden e intensidad de cada zona. El atajo HTTP usa el identificador en minúsculas.</p><label class="field-label" for="grp-label">Nombre</label><input class="field" id="grp-label" type="text" maxlength="31" autocomplete="off"><label class="field-label" for="grp-id">Identificador (atajos / API)</label><input class="field" id="grp-id" type="text" pattern="[a-z][a-z0-9_]{0,14}" maxlength="15" autocomplete="off"><label class="field-label" for="grp-next">Solapamiento entre pasos</label><p class="help">Cuando el fade del paso actual llega a este porcentaje, empieza el siguiente.</p><div class="chips" id="grp-next-chips" role="radiogroup" aria-label="Solapamiento"><button class="chip" type="button" data-grp-next="50" aria-pressed="false">50%</button><button class="chip" type="button" data-grp-next="70" aria-pressed="true">70%</button><button class="chip" type="button" data-grp-next="85" aria-pressed="false">85%</button><button class="chip" type="button" data-grp-next="custom" aria-pressed="false">Otro</button></div><input class="field" id="grp-next" type="number" min="5" max="100" step="1" value="70" hidden></div><div class="panel"><h2 class="subhead">Secuencia</h2><p class="help">Los pasos se ejecutan en orden. Usa las flechas para reordenar.</p><div id="grp-steps" class="group-step-list"></div><div class="row"><button class="text-btn" type="button" id="grp-add-step">Agregar paso</button></div></div><div class="panel"><div class="row"><button class="primary" type="submit" id="save-group">Guardar grupo</button></div><div class="row"><button class="text-btn danger" type="button" id="delete-group" hidden>Eliminar grupo</button></div></div></form></section><section class="view" id="view-routines" hidden><h2 class="section-label">Rutinas</h2><div class="dirty-bar" id="routine-dirty" hidden><span>Cambios sin guardar</span><button type="button" id="save-routines">Guardar</button></div><div class="panel"><h2>Nueva rutina</h2><p class="help">Elige cuándo y qué debe ocurrir. Encender usa el nivel configurado en Ajustes. Los grupos Habitación y Baby, en Inicio, hacen su propia secuencia.</p><label class="field-label" for="sch-time">Hora</label><input class="field" id="sch-time" type="time" value="22:00" required><p class="field-label">Dónde</p><div class="chips" id="zone-chips" role="radiogroup" aria-label="Dónde"><button class="chip" type="button" data-value="cuna" aria-pressed="true">Cunero</button><button class="chip" type="button" data-value="setup" aria-pressed="false">Setup</button><button class="chip" type="button" data-value="both" aria-pressed="false">Ambas</button></div><p class="field-label">Qué hacer</p><div class="chips" id="action-chips" role="radiogroup" aria-label="Qué hacer"><button class="chip" type="button" data-value="off" aria-pressed="true">Apagar</button><button class="chip" type="button" data-value="on" aria-pressed="false">Encender</button><button class="chip" type="button" data-value="level" aria-pressed="false">Nivel</button></div><div id="level-box"><label class="field-label" for="sch-level">Nivel</label><input class="field" id="sch-level" type="number" min="0" max="100" value="30"></div><div class="row"><button class="primary" id="add-routine" type="button">Agregar</button></div></div><div class="panel list" id="routine-list"></div></section><section class="view" id="view-settings" hidden><div class="settings-page" id="settings-root"><h2 class="section-label">Ajustes</h2><div class="panel"><h2>Apariencia</h2><p class="help">Automático sigue la apariencia del iPhone.</p><div class="choices" role="group" aria-label="Apariencia"><button class="choice" type="button" data-theme-choice="auto" aria-pressed="true">Automático</button><button class="choice" type="button" data-theme-choice="light" aria-pressed="false">Claro</button><button class="choice" type="button" data-theme-choice="dark" aria-pressed="false">Oscuro</button></div></div><div class="panel list"><button class="menu-row" type="button" data-page="settings-light">Encendido <span aria-hidden="true">›</span></button><button class="menu-row" type="button" data-page="settings-alternate">Modo alternado <span aria-hidden="true">›</span></button><button class="menu-row" type="button" data-page="settings-camera">Cámara <span aria-hidden="true">›</span></button><button class="menu-row" type="button" data-page="settings-printer">Impresora 3D <span aria-hidden="true">›</span></button><button class="menu-row" type="button" data-page="settings-firmware">Firmware <span aria-hidden="true">›</span></button><button class="menu-row" id="open-link" type="button" data-page="settings-link" hidden>Conexión <span aria-hidden="true">›</span></button></div></div><div class="settings-page" id="settings-light" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Encendido</h2><p class="help">Estos valores cambian la suavidad de todas las zonas y del grupo.</p><label class="field-label" for="cfg-fade-on">Encendido suave (ms)</label><input class="field" id="cfg-fade-on" type="number" min="200" max="15000" step="50" value="1100"><label class="field-label" for="cfg-fade-off">Apagado suave (ms)</label><input class="field" id="cfg-fade-off" type="number" min="200" max="15000" step="50" value="1400"><label class="field-label" for="cfg-gamma">Curva de brillo</label><input class="field" id="cfg-gamma" type="number" min="1" max="4" step="0.1" value="2.2"><label class="field-label" for="cfg-default-on">Nivel al encender (%)</label><input class="field" id="cfg-default-on" type="number" min="1" max="100" value="50"><div class="row"><button class="primary" id="save-settings" type="button">Guardar</button></div></div></div><div class="settings-page" id="settings-alternate" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Modo alternado</h2><p class="help">También puedes activarlo con el icono de la pantalla principal.</p><div class="menu-row"><span>Activado</span><button class="switch" id="alt-switch" type="button" role="switch" aria-checked="false" aria-label="Modo alternado"></button></div><label class="field-label" for="alt-level">Intensidad (%)</label><input class="field" id="alt-level" type="number" min="0" max="100" value="80"><label class="field-label" for="alt-period">Tiempo de cada turno (ms)</label><input class="field" id="alt-period" type="number" min="0" max="5000" step="100" value="700"><div class="row"><button class="primary" id="save-alternate" type="button">Guardar</button></div></div></div><div class="settings-page" id="settings-camera" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Cámara de impresora</h2><p class="help">Stream MJPEG de la laptop. Se guarda en este dispositivo; puedes cambiar la IP sin recompilar.</p><label class="field-label" for="camera-url">URL del stream</label><input class="field" id="camera-url" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.0.8:8080/stream.mjpg" required><div class="row"><button class="primary" id="save-camera" type="button">Guardar</button></div></div></div><div class="settings-page" id="settings-printer" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Impresora 3D</h2><p class="help">Dirección HTTP de Moonraker. El WebSocket usa el mismo host en /websocket. Se guarda en este dispositivo.</p><label class="field-label" for="printer-url">URL de Moonraker</label><input class="field" id="printer-url" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.0.6:7125" required><div class="row"><button class="primary" id="save-printer" type="button">Guardar</button></div></div></div><div class="settings-page" id="settings-firmware" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Firmware</h2><p class="field-label">Versión instalada</p><p class="help" id="ota-version">–</p><p class="field-label">Estado</p><p class="help" id="ota-msg">–</p><div class="row"><button class="primary" id="ota-btn" type="button">Buscar actualización</button></div></div></div><div class="settings-page" id="settings-link" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Conexión</h2><label class="field-label" for="esp-base">Dirección del controlador</label><input class="field" id="esp-base" type="url" placeholder="http://192.168.0.24" required><div class="row"><button class="primary" id="save-link" type="button">Conectar</button></div></div></div></section></div><div class="confirm-sheet" id="confirm-sheet" hidden><div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><h2 id="confirm-title">Confirmar</h2><p id="confirm-body"></p><div class="confirm-actions"><button class="text-btn" type="button" id="confirm-cancel">Cancelar</button><button class="primary" type="button" id="confirm-ok">Confirmar</button></div></div></div><nav class="tabbar" aria-label="Secciones"><div class="tabbar-inner"><button class="tab" type="button" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.5z" fill="currentColor"/></svg>Inicio</button><button class="tab" type="button" data-view="printer" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V5h12v3M6 17h3v3h6v-3h3v-6H6v6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 13h2M14 13h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Impresora</button><button class="tab" type="button" data-view="routines" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Rutinas</button><button class="tab" type="button" data-view="settings" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Ajustes</button></div></nav>
+<style>:root{--walnut-deep:#2e1f1b;--walnut-mid:#5e4b43;--walnut-soft:#7a655c;--text:#f3ebe3;--muted:rgba(243,235,227,0.58);--bg:#1f1613;--bg-spot:rgba(94,75,67,0.22);--card:linear-gradient(135deg,var(--walnut-deep) 0%,var(--walnut-mid) 100%);--card-solid:#3d2e28;--card-border:rgba(255,255,255,0.1);--surface-shadow:0 14px 32px rgba(0,0,0,0.38);--surface-inset:inset 0 1px 0 rgba(255,255,255,0.1);--cuna-on:linear-gradient(135deg,#6b5348 0%,#9a7b6a 100%);--setup-on:linear-gradient(135deg,#5e4b43 0%,#8a7468 100%);--group-on:linear-gradient(135deg,#7a5a42 0%,#b0896a 100%);--on-text:#f8f0e8;--nav:rgba(31,22,19,0.94);--field:rgba(0,0,0,0.22);--line:rgba(255,255,255,0.1);--accent:#c4a484;--switch-off:#4a3b35;--pill-radius:999px;--pad:1rem;--gap:0.5rem;--tabbar-h:64px;color-scheme:dark}html[data-theme="light"]{--walnut-deep:#e8ddd4;--walnut-mid:#d4c4b8;--walnut-soft:#c9b8ab;--text:#3d2f28;--muted:rgba(61,47,40,0.58);--bg:#f5ede6;--bg-spot:rgba(212,196,184,0.45);--card:linear-gradient(135deg,#faf4ee 0%,#e8ddd4 100%);--card-solid:#f0e6dc;--card-border:rgba(61,47,40,0.1);--surface-shadow:0 12px 28px rgba(94,75,67,0.14);--surface-inset:inset 0 1px 0 rgba(255,255,255,0.85);--cuna-on:linear-gradient(135deg,#eadfce 0%,#dcc9b8 100%);--setup-on:linear-gradient(135deg,#e3d6c9 0%,#d2c0b0 100%);--group-on:linear-gradient(135deg,#ecdcc8 0%,#d9c4a8 100%);--on-text:#3d2f28;--nav:rgba(245,237,230,0.94);--field:rgba(255,255,255,0.72);--line:rgba(61,47,40,0.12);--accent:#9a7358;--switch-off:#cbbfb4;color-scheme:light}*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{min-height:100%;height:100%;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:auto}body{margin:0;min-height:100%;min-height:100vh;min-height:100dvh;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 50% -10%,var(--bg-spot),transparent 55%),var(--bg);overflow-x:hidden;overflow-y:visible;touch-action:pan-y}.app{width:min(440px,100%);margin:0 auto;padding:max(0.85rem,calc(env(safe-area-inset-top)+0.35rem)) max(1rem,env(safe-area-inset-right)) calc(var(--tabbar-h)+1.25rem+env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));overflow:visible}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;margin-bottom:0.35rem}h1{margin:0;font-size:1.65rem;font-weight:400;letter-spacing:0.18em;text-transform:uppercase}.status{margin:0;color:var(--muted);font-size:0.82rem;line-height:1.35}.status:empty{display:none}.day-banner{position:relative;overflow:hidden;display:flex;align-items:stretch;justify-content:space-between;gap:0.75rem;min-height:88px;margin:0.75rem 0 0.25rem;padding:0.95rem 1.1rem;border:1px solid var(--card-border);border-radius:24px;background:var(--card);box-shadow:var(--surface-shadow),var(--surface-inset);transition:background 0.45s ease,color 0.35s ease,border-color 0.35s ease}.day-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,0.28),transparent 55%);pointer-events:none}.day-banner.weather-neutral::before{display:none}.weather-banner-main{position:relative;z-index:1;display:flex;align-items:center;gap:0.75rem;min-width:0}.weather-emoji{font-size:2.35rem;line-height:1;flex:0 0 auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.12))}.weather-emoji.is-hidden{visibility:hidden;width:0;margin:0;overflow:hidden}.weather-banner-copy{min-width:0}#datetime{margin:0;font-size:0.78rem;font-weight:600;line-height:1.35;letter-spacing:0.1em;text-transform:uppercase}.weather-label{margin:0.28rem 0 0;font-size:0.92rem;font-weight:500;letter-spacing:0.02em;line-height:1.25;opacity:0.92}.weather-label:empty{display:none}.weather-banner-temp{position:relative;z-index:1;display:flex;align-items:flex-start;flex:0 0 auto;font-size:2rem;font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-0.04em;line-height:1}.weather-banner-temp.is-hidden{display:none}.day-banner.weather-sunny{background:linear-gradient(145deg,#47b5ff 0%,#6ec1ff 38%,#ffb347 100%);border-color:rgba(255,255,255,0.28);color:#fff}.day-banner.weather-partly{background:linear-gradient(145deg,#5eb3f6 0%,#9cc8ef 52%,#ffd27a 100%);border-color:rgba(255,255,255,0.25);color:#fff}.day-banner.weather-cloudy{background:linear-gradient(145deg,#7b8ea3 0%,#a8b5c4 55%,#c9d1da 100%);border-color:rgba(255,255,255,0.22);color:#fff}.day-banner.weather-rain{background:linear-gradient(145deg,#4a6073 0%,#5f7a92 45%,#7a95ad 100%);border-color:rgba(255,255,255,0.18);color:#fff}.day-banner.weather-storm{background:linear-gradient(145deg,#2f3447 0%,#4a3f5c 42%,#1f2435 100%);border-color:rgba(255,255,255,0.14);color:#fff}.day-banner.weather-night{background:linear-gradient(145deg,#141c33 0%,#2a3560 48%,#0f1424 100%);border-color:rgba(255,255,255,0.12);color:#eef2ff}.day-banner.weather-snow{background:linear-gradient(145deg,#dce9f8 0%,#eef4fb 55%,#f8fbff 100%);border-color:rgba(120,140,170,0.22);color:#334155}html[data-theme="light"] .day-banner.weather-sunny{background:linear-gradient(145deg,#7cc8ff 0%,#a8dcff 40%,#ffd89b 100%);color:#1e3a5f}html[data-theme="light"] .day-banner.weather-partly{background:linear-gradient(145deg,#8ec5fc 0%,#c3daf5 55%,#ffe8a3 100%);color:#1e3a5f}html[data-theme="light"] .day-banner.weather-cloudy{background:linear-gradient(145deg,#b8c4d0 0%,#d5dde6 100%);color:#2f3f4f}html[data-theme="light"] .day-banner.weather-rain{background:linear-gradient(145deg,#7a8fa3 0%,#9eb3c4 100%);color:#fff}html[data-theme="light"] .day-banner.weather-storm{background:linear-gradient(145deg,#4b5568 0%,#6b5b7a 100%);color:#fff}html[data-theme="light"] .day-banner.weather-night{background:linear-gradient(145deg,#2a3558 0%,#46548a 100%);color:#eef2ff}html[data-theme="light"] .day-banner.weather-snow{background:linear-gradient(145deg,#edf4fc 0%,#f7fbff 100%);color:#334155}.day-banner:not(.weather-neutral) #datetime{color:inherit;opacity:0.88}.icon-btn,.tab,.switch,.back,.choice,.chip,.text-btn,.primary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}.icon-btn{width:44px;height:44px;border:1px solid var(--card-border);border-radius:var(--pill-radius);background:var(--card);box-shadow:var(--surface-shadow),var(--surface-inset);display:grid;place-items:center;flex:0 0 auto}.icon-btn svg,.tab svg,.tile-icon svg{width:22px;height:22px;display:block}.icon-btn.is-on{background:var(--accent);color:var(--on-text)}.banner{margin:0.8rem 0 0;padding:0.7rem 0.85rem;border-radius:14px;background:var(--accent);color:var(--on-text);font-size:0.86rem}.banner[hidden]{display:none}.section-label{margin:1.25rem var(--pad) 0.5rem;font-size:0.68rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted)}.tile{background:var(--card);border:1px solid var(--card-border);border-radius:var(--pill-radius);margin-bottom:0.75rem;overflow:hidden;box-shadow:var(--surface-shadow),var(--surface-inset)}.tile.cuna.is-on{background:var(--cuna-on);color:var(--on-text);border-color:rgba(255,255,255,0.14)}.tile.setup.is-on{background:var(--setup-on);color:var(--on-text);border-color:rgba(255,255,255,0.14)}.tile.group.is-on{background:var(--group-on);color:var(--on-text);border-color:rgba(255,255,255,0.14)}.tile-row{display:flex;align-items:center;gap:0.5rem;padding-right:var(--pad)}.tile-main{flex:1;min-width:0;min-height:78px;display:flex;align-items:center;gap:0.8rem;padding:0.8rem 0 0.8rem var(--pad);border:0;background:transparent;color:inherit;text-align:left}.tile-icon{width:42px;height:42px;border-radius:var(--pill-radius);display:grid;place-items:center;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.08);flex:0 0 auto}.tile.is-on .tile-icon{background:rgba(255,255,255,0.28)}.tile-copy{min-width:0}.tile-name,.tile-sub{display:block}.tile-name{font-size:1rem;font-weight:500;letter-spacing:0.06em}.tile-sub{margin-top:0.15rem;font-size:0.8rem;opacity:0.75;overflow-wrap:anywhere}.switch{width:52px;height:32px;padding:0;border:0;border-radius:999px;background:var(--switch-off);position:relative;flex:0 0 auto}.switch:disabled{opacity:0.6}.switch::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform 0.18s ease;box-shadow:0 1px 3px rgba(0,0,0,0.35)}.switch[aria-checked="true"]{background:rgba(255,255,255,0.92)}.switch[aria-checked="true"]::after{transform:translateX(20px)}.tile.is-expanded{border-radius:28px}.tile-extra{padding:0 var(--pad) var(--pad);border-top:1px solid var(--line);margin-top:0.15rem}.tile-extra[hidden]{display:none}.tile-extra .hint{margin:0.85rem 0 0.15rem;padding:0.65rem 0.75rem;border-radius:16px;background:color-mix(in srgb,var(--walnut-soft) 14%,transparent);font-size:0.82rem;text-align:center;opacity:0.85}.brightness{margin-top:0.75rem;padding:0.75rem 0.85rem 0.55rem;border-radius:18px;background:color-mix(in srgb,var(--walnut-deep) 35%,transparent);border:1px solid var(--line);box-shadow:var(--surface-inset)}.brightness[hidden]{display:none}.brightness-head{display:flex;align-items:baseline;justify-content:space-between;gap:0.5rem;margin-bottom:0.55rem}.brightness-head .field-label{margin:0;padding:0;font-size:0.68rem;letter-spacing:0.16em}.brightness-val{font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0.04em}input[type="range"].level-slider{display:block;width:100%;height:28px;margin:0;padding:0;border:0;background:transparent;-webkit-appearance:none;appearance:none;accent-color:var(--accent)}input[type="range"].level-slider::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:color-mix(in srgb,var(--walnut-soft) 45%,transparent)}input[type="range"].level-slider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;border:2px solid rgba(255,255,255,0.85);background:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,0.28)}input[type="range"].level-slider::-moz-range-track{height:6px;border-radius:999px;background:color-mix(in srgb,var(--walnut-soft) 45%,transparent)}input[type="range"].level-slider::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,0.85);background:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,0.28)}.group-actions-row{padding-bottom:1rem}.group-sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;padding:0 var(--pad) 6rem}.group-sheet .panel+.panel{margin-top:0.85rem}.group-step-list{display:flex;flex-direction:column;gap:0.65rem;padding:0 var(--pad) var(--pad)}.step-row{border:1px solid var(--line);border-radius:18px;padding:0.85rem 0.85rem 0.15rem;background:var(--field)}.step-row-head{display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;font-size:0.9rem;font-weight:650}.step-row-actions{display:flex;flex-wrap:wrap;gap:var(--gap);padding:0}.step-row-actions .chip{flex:0 0 auto;min-width:2.75rem;padding:0.45rem 0.55rem;font-size:0.88rem}.step-row .field-label{margin:0.75rem 0 0.35rem}.step-row .field-label:first-of-type{margin-top:0.55rem}.step-row .chips{padding:0}.step-row .field{width:100%;max-width:none;margin:0 0 0.85rem}.hint{margin:0;font-size:0.82rem;opacity:0.8}input[type="range"]:not(.level-slider){display:block;width:100%;height:32px;margin:0;accent-color:currentColor}.menu-row,.back{width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin:0;padding:0.85rem var(--pad);border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;text-align:left;font-size:1rem}.panel.list .menu-row:last-child{border-bottom:0}.panel{background:var(--card);border:1px solid var(--card-border);border-radius:28px;overflow:hidden;margin-bottom:0.85rem;padding-bottom:var(--pad);box-shadow:var(--surface-shadow),var(--surface-inset)}.panel.list{padding-bottom:0}.panel h2,.subhead{margin:0;padding:var(--pad) var(--pad) 0;font-size:1.15rem;line-height:1.3}.help{margin:0.3rem var(--pad) 0;color:var(--muted);font-size:0.82rem;line-height:1.4;overflow-wrap:anywhere}.field-label{display:block;margin:0.9rem var(--pad) 0.4rem;color:var(--muted);font-size:0.75rem;font-weight:650;letter-spacing:0.04em;line-height:1.3;text-transform:uppercase}.field{display:block;width:calc(100% - 2 * var(--pad));max-width:calc(100% - 2 * var(--pad));min-width:0;min-height:44px;margin:0 var(--pad);padding:0.65rem 0.8rem;border-radius:12px;border:1px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:1rem;line-height:1.25;-webkit-appearance:none;appearance:none}input[type="time"].field{min-width:0;text-align:left}input[type="time"].field::-webkit-date-and-time-value{text-align:left;margin:0}.choices,.chips,.row{display:flex;flex-wrap:wrap;gap:var(--gap);padding:0 var(--pad)}.row{padding-top:var(--pad)}.help+.choices,.help+.chips{margin-top:0.85rem}.field-label+.help{margin-top:0}.help+.menu-row{margin-top:0.85rem;border-top:1px solid var(--line)}.choice,.chip,.text-btn,.primary{min-height:44px;border-radius:var(--pill-radius);border:1px solid var(--line);background:color-mix(in srgb,var(--walnut-soft) 18%,transparent);font-size:0.92rem;letter-spacing:0.04em;box-shadow:var(--surface-inset)}.choice,.chip{flex:1 1 5rem;min-width:0;padding:0.55rem 0.4rem}.choice[aria-pressed="true"],.chip[aria-pressed="true"],.primary{background:linear-gradient(135deg,var(--walnut-deep),var(--walnut-mid));color:var(--on-text);border-color:rgba(255,255,255,0.12);font-weight:600;box-shadow:var(--surface-shadow),var(--surface-inset)}.text-btn,.primary{flex:1;padding:0.7rem 0.8rem}.text-btn.danger{color:#ffb4a8}button.is-saving{opacity:0.65}button.is-saved{background:#5f9f72;color:#fff}button.is-dirty::after{content:" ·";color:var(--accent)}.save-feedback{position:fixed;z-index:80;top:max(0.8rem,calc(env(safe-area-inset-top)+0.4rem));left:50%;width:max-content;max-width:calc(100% - 2rem);transform:translateX(-50%);margin:0;padding:0.7rem 0.9rem;border-radius:14px;background:#5f9f72;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,0.24);font-size:0.86rem;font-weight:700}.save-feedback.is-error{background:#a4473d}.save-feedback[hidden]{display:none}.routine{display:flex;align-items:center;gap:0.75rem;padding:0.9rem var(--pad);border-top:1px solid var(--line)}.routine:first-child{border-top:0}.routine>div{min-width:0}.routine-time{font-size:1.25rem;font-weight:700;letter-spacing:-0.03em}.routine-detail{color:var(--muted);font-size:0.82rem;margin-top:0.15rem;overflow-wrap:anywhere}.routine button{flex:0 0 auto;margin-left:auto;min-width:44px;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:inherit;font-size:1.3rem}.empty{margin:0;padding:var(--pad);color:var(--muted)}.dirty-bar{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.8rem;padding:0.7rem 0.8rem;border-radius:16px;background:var(--accent);color:var(--on-text)}.dirty-bar[hidden]{display:none}.dirty-bar button{min-height:40px;border:0;border-radius:12px;background:var(--on-text);color:var(--accent);font:inherit;font-weight:700;padding:0.4rem 0.75rem}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;min-height:calc(var(--tabbar-h)+env(safe-area-inset-bottom));padding:0.35rem max(1rem,env(safe-area-inset-right)) calc(0.35rem+env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));background:var(--nav);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}.tabbar-inner{width:min(440px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}.tab{min-height:52px;border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.15rem;font-size:0.68rem;font-weight:650}.tab[aria-current="page"]{color:var(--text)}button:focus-visible,.field:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.view[hidden],.settings-page[hidden]{display:none}.camera-frame{position:relative;margin-top:0.75rem;width:100%;min-height:9.5rem;border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--walnut-deep) 45%,transparent);border:1px solid var(--line);touch-action:pan-y;-webkit-user-select:none;user-select:none}.camera-loading{display:grid;place-items:center;min-height:9.5rem;padding:1.1rem var(--pad);color:var(--muted);font-size:0.92rem;text-align:center}.camera-loading[hidden]{display:none}.camera-frame img{display:block;width:100%;max-width:100%;height:auto;vertical-align:middle;object-fit:contain;background:#000;touch-action:pan-y;pointer-events:none;-webkit-user-drag:none;user-select:none}#tile-camera .tile-main{cursor:default}.camera-frame img[hidden]{display:none}.camera-error{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.75rem;min-height:9.5rem;padding:1.1rem var(--pad);text-align:center}.camera-error[hidden]{display:none}.camera-error p{margin:0;color:var(--muted);font-size:0.92rem}.camera-error .text-btn{flex:0 0 auto;min-width:8.5rem;padding:0.55rem 1rem}.printer-status{display:grid;gap:0.7rem;padding:0 var(--pad);margin-top:0.85rem}.printer-file{margin:0;font-size:0.95rem;font-weight:600;letter-spacing:0.02em;overflow-wrap:anywhere}.printer-state{margin:0;color:var(--muted);font-size:0.86rem}.printer-progress{display:grid;gap:0.45rem}.printer-progress-bar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--walnut-soft) 35%,transparent);overflow:hidden}.printer-progress-bar>span{display:block;height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,var(--walnut-mid),var(--accent));transition:width 0.35s ease}.printer-meta{display:grid;grid-template-columns:1fr 1fr;gap:0.55rem 0.75rem}.printer-meta div{min-width:0;padding:0.55rem 0.65rem;border-radius:14px;background:var(--field);border:1px solid var(--line)}.printer-meta .label{display:block;color:var(--muted);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.2rem}.printer-meta .value{display:block;font-size:0.98rem;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.printer-alert{margin:0;padding:0.7rem 0.8rem;border-radius:14px;background:color-mix(in srgb,#c47a52 35%,transparent);border:1px solid color-mix(in srgb,#c47a52 45%,var(--line));font-size:0.86rem;font-weight:650}.printer-alert[hidden]{display:none}.printer-offline{margin:0.85rem var(--pad) 0;padding:0.75rem 0.85rem;border-radius:14px;background:color-mix(in srgb,#a4473d 28%,transparent);border:1px solid color-mix(in srgb,#a4473d 40%,var(--line));color:var(--text);font-size:0.88rem;font-weight:650}.printer-offline[hidden]{display:none}.printer-controls{display:grid;gap:0.65rem;padding:0 var(--pad);margin-top:0.85rem}.printer-controls .row{padding:0}.speed-row{display:grid;grid-template-columns:1fr auto;gap:0.55rem;align-items:end}.speed-row .field{width:100%;max-width:none;margin:0}.speed-row .primary{flex:0 0 auto;min-width:5.5rem}.parts-map-wrap{padding:0 var(--pad) var(--pad);margin-top:0.75rem}.parts-canvas-shell{width:100%;max-width:100%;aspect-ratio:1 / 1;border-radius:18px;border:1px solid var(--line);background:linear-gradient(to right,color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1px) 0 0 / 12.5% 12.5%,linear-gradient(to bottom,color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 1px) 0 0 / 12.5% 12.5%,color-mix(in srgb,var(--walnut-deep) 40%,transparent);overflow:hidden;touch-action:manipulation}#parts-canvas{display:block;width:100%;height:100%}.parts-list{display:grid;gap:0.45rem;margin-top:0.75rem}.parts-item{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;width:100%;min-height:44px;padding:0.55rem 0.75rem;border-radius:14px;border:1px solid var(--line);background:var(--field);color:inherit;font:inherit;text-align:left}.parts-item[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent)}.parts-item.is-current .parts-name{color:var(--accent)}.parts-item.is-excluded{opacity:0.55}.parts-badge{flex:0 0 auto;font-size:0.72rem;color:var(--muted);letter-spacing:0.04em;text-transform:uppercase}.confirm-sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;padding:1rem;background:rgba(0,0,0,0.45)}.confirm-sheet[hidden]{display:none}.confirm-card{width:min(420px,100%);margin-bottom:max(0.5rem,env(safe-area-inset-bottom));padding:var(--pad);border-radius:22px;background:var(--card-solid);border:1px solid var(--card-border);box-shadow:var(--surface-shadow)}.confirm-card h2{margin:0;font-size:1.1rem}.confirm-card p{margin:0.55rem 0 0;color:var(--muted);font-size:0.9rem;overflow-wrap:anywhere}.confirm-actions{display:flex;gap:0.55rem;margin-top:1rem}.confirm-actions .text-btn,.confirm-actions .primary{flex:1}.gcode-panel{padding:0 var(--pad);margin-top:0.85rem;display:grid;gap:0.75rem}.gcode-drop{position:relative;display:grid;place-items:center;gap:0.35rem;min-height:7.5rem;padding:1rem 0.9rem;border-radius:18px;border:1.5px dashed color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--walnut-deep) 28%,transparent);text-align:center;cursor:pointer;touch-action:pan-y;transition:border-color 0.2s ease,background 0.2s ease}.gcode-drop.is-dragover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent)}.gcode-drop strong{font-size:0.95rem;font-weight:650;letter-spacing:0.02em}.gcode-drop span{color:var(--muted);font-size:0.82rem;line-height:1.35}.gcode-drop input[type="file"]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.gcode-upload-list,.gcode-list{display:grid;gap:0.55rem}.gcode-upload-item,.gcode-item{display:grid;grid-template-columns:auto 1fr;gap:0.65rem;align-items:start;padding:0.7rem 0.75rem;border-radius:16px;border:1px solid var(--line);background:var(--field)}.gcode-item{grid-template-columns:auto auto 1fr;align-items:center}.gcode-item input[type="checkbox"]{width:1.15rem;height:1.15rem;margin:0;accent-color:var(--accent);flex:0 0 auto}.gcode-thumb,.gcode-thumb-ph{width:56px;height:56px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--walnut-deep) 50%,transparent);object-fit:cover;flex:0 0 auto}.gcode-thumb-ph{display:grid;place-items:center;color:var(--muted);font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase}.gcode-copy{min-width:0}.gcode-name{margin:0;font-size:0.92rem;font-weight:650;letter-spacing:0.01em;overflow-wrap:anywhere}.gcode-meta{margin:0.25rem 0 0;color:var(--muted);font-size:0.78rem;line-height:1.35;overflow-wrap:anywhere}.gcode-progress{margin-top:0.45rem;height:8px;border-radius:999px;background:color-mix(in srgb,var(--walnut-soft) 35%,transparent);overflow:hidden}.gcode-progress>span{display:block;height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,var(--walnut-mid),var(--accent));transition:width 0.2s ease}.gcode-upload-status{margin:0.35rem 0 0;font-size:0.78rem;color:var(--muted)}.gcode-upload-status.is-error{color:#ffb4a8}.gcode-upload-status.is-ok{color:#9fd4ad}.gcode-actions{display:grid;grid-template-columns:1fr 1fr;gap:0.55rem}.gcode-actions .primary,.gcode-actions .text-btn{min-width:0}.gcode-empty{margin:0;color:var(--muted);font-size:0.88rem;text-align:center;padding:0.85rem 0.5rem}</style>
+</head><body><div class="app"><header class="top"><h1>Home</h1><button class="icon-btn" id="alt-toggle" type="button" aria-pressed="false" aria-label="Activar modo alternado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-2.5-2.5M17 17H6l2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></header><div class="day-banner weather-neutral" id="day-banner" aria-label="Fecha y clima"><div class="weather-banner-main"><span class="weather-emoji is-hidden" id="weather-emoji" aria-hidden="true"></span><div class="weather-banner-copy"><p id="datetime">Conectando…</p><p class="weather-label" id="weather-label"></p></div></div><div class="weather-banner-temp is-hidden" id="weather-temp-wrap" aria-hidden="true"><span id="weather-temp"></span></div></div><p id="status" class="status" role="status"></p><p id="save-feedback" class="save-feedback" role="status" hidden></p><p id="alt-banner" class="banner" hidden>Modo alternado activo: Cunero y Setup se encienden por turnos.</p><section class="view" id="view-home"><h2 class="section-label">Zonas</h2><article class="tile cuna" id="tile-cuna"><div class="tile-row"><button class="tile-main" id="open-cuna" type="button" aria-expanded="false" aria-controls="extra-cuna"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10V7.5A1.5 1.5 0 0 1 6.5 6H8M19 10V7.5A1.5 1.5 0 0 0 17.5 6H16M4 10h16M7 10v7M17 10v7M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="tile-copy"><span class="tile-name">Cunero</span><span class="tile-sub" id="cuna-sub">Apagado</span></span></button><button class="switch" id="switch-cuna" type="button" role="switch" aria-checked="false" aria-label="Cunero"></button></div><div class="tile-extra" id="extra-cuna" hidden><p class="hint" id="hint-cuna">Enciende la zona para ajustar el brillo.</p><div class="brightness" id="brightness-cuna" hidden><div class="brightness-head"><label class="field-label" for="level-cuna">Brillo</label><span class="brightness-val" id="level-cuna-val" aria-hidden="true">50%</span></div><input class="level-slider" id="level-cuna" type="range" min="1" max="100" value="50" aria-valuemin="1" aria-valuemax="100" aria-label="Brillo Cunero"></div></div></article><article class="tile setup" id="tile-setup"><div class="tile-row"><button class="tile-main" id="open-setup" type="button" aria-expanded="false" aria-controls="extra-setup"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14h16M6 14V8h12v6M8 18v-4M16 18v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tile-copy"><span class="tile-name">Setup</span><span class="tile-sub" id="setup-sub">Apagado</span></span></button><button class="switch" id="switch-setup" type="button" role="switch" aria-checked="false" aria-label="Setup"></button></div><div class="tile-extra" id="extra-setup" hidden><p class="hint" id="hint-setup">Enciende la zona para ajustar el brillo.</p><div class="brightness" id="brightness-setup" hidden><div class="brightness-head"><label class="field-label" for="level-setup">Brillo</label><span class="brightness-val" id="level-setup-val" aria-hidden="true">50%</span></div><input class="level-slider" id="level-setup" type="range" min="1" max="100" value="50" aria-valuemin="1" aria-valuemax="100" aria-label="Brillo Setup"></div></div></article><h2 class="section-label">Grupos</h2><div id="group-list"></div><div class="row group-actions-row"><button class="text-btn" type="button" id="add-group">Crear grupo</button></div></section><section class="view" id="view-printer" hidden><h2 class="section-label">Impresora 3D</h2><p class="printer-offline" id="printer-offline" hidden>Impresora sin conexión</p><div class="panel" id="printer-status-panel"><h2 class="subhead">Estado</h2><div class="printer-status"><p class="printer-file" id="printer-file">Sin archivo</p><p class="printer-state" id="printer-state">Sin conexión</p><p class="printer-alert" id="printer-filament" hidden>Esperando cambio de filamento</p><div class="printer-progress" aria-label="Progreso de impresión"><div class="printer-progress-bar" aria-hidden="true"><span id="printer-progress-fill"></span></div><div class="printer-meta"><div><span class="label">Progreso</span><span class="value" id="printer-progress">—</span></div><div><span class="label">Restante</span><span class="value" id="printer-eta">—</span></div><div><span class="label">Transcurrido</span><span class="value" id="printer-elapsed">—</span></div><div><span class="label">Velocidad</span><span class="value" id="printer-speed">—</span></div></div></div></div></div><h2 class="section-label">Cámara</h2><article class="tile is-expanded" id="tile-camera"><div class="tile-row"><div class="tile-main" id="open-camera" role="group" aria-expanded="true" aria-controls="extra-camera"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.1l1.2-1.6A1.5 1.5 0 0 1 10 5h4a1.5 1.5 0 0 1 1.2.4L16.4 7H18.5A1.5 1.5 0 0 1 20 8.5v8A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5v-8z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12.2" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="tile-copy"><span class="tile-name">Cámara de impresora</span><span class="tile-sub" id="camera-sub">En vivo</span></span></div></div><div class="tile-extra" id="extra-camera"><div class="camera-frame" id="camera-frame"><img id="camera-stream" alt="Cámara de impresora" hidden><div class="camera-loading" id="camera-loading" hidden>Conectando cámara…</div><div class="camera-error" id="camera-error" hidden><p>Cámara no disponible</p><button class="text-btn" id="camera-retry" type="button">Reintentar</button></div></div></div></article><div class="panel" id="printer-gcodes-panel"><h2 class="subhead">Archivos G-code</h2><div class="gcode-panel"><label class="gcode-drop" id="gcode-drop" for="gcode-file-input"><strong>Subir .gcode</strong><span>Toca para elegir o suelta aquí (varios a la vez)</span><input id="gcode-file-input" type="file" accept=".gcode,text/x.gcode,application/octet-stream" multiple></label><div class="gcode-upload-list" id="gcode-upload-list" hidden></div><div class="gcode-actions"><button class="primary" id="gcode-print" type="button" disabled>Imprimir</button><button class="text-btn danger" id="gcode-delete" type="button" disabled>Borrar</button></div><div class="row" style="padding:0"><button class="text-btn" id="gcode-refresh" type="button">Actualizar lista</button></div><p class="help" id="gcode-msg"></p><div class="gcode-list" id="gcode-list"><p class="gcode-empty" id="gcode-empty">Sin archivos todavía</p></div></div></div><div class="panel" id="printer-controls-panel"><h2 class="subhead">Controles</h2><div class="printer-controls"><div class="row"><button class="primary" id="printer-pause-resume" type="button" disabled>Pausar</button><button class="text-btn danger" id="printer-cancel" type="button" disabled>Cancelar</button></div><label class="field-label" for="printer-speed-input">Velocidad (%)</label><div class="speed-row"><input class="field" id="printer-speed-input" type="number" min="1" max="200" step="1" value="100" inputmode="numeric" disabled><button class="primary" id="printer-speed-apply" type="button" disabled>Aplicar</button></div><p class="help" id="printer-action-msg"></p></div></div><article class="tile" id="tile-parts"><div class="tile-row"><button class="tile-main" id="open-parts" type="button" aria-expanded="false" aria-controls="extra-parts"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h7v7H4zM13 6h7v4h-7zM13 12h7v6h-7zM4 15h7v3H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="tile-copy"><span class="tile-name">Piezas en la cama</span><span class="tile-sub" id="parts-sub">Cerrado</span></span></button></div><div class="tile-extra" id="extra-parts" hidden><div class="parts-map-wrap"><div class="parts-canvas-shell"><canvas id="parts-canvas" width="650" height="650" aria-label="Mapa de piezas 325 por 325 mm"></canvas></div><div class="parts-list" id="parts-list"></div><div class="row" style="padding:0.75rem 0 0"><button class="text-btn danger" id="parts-exclude" type="button" disabled>Excluir pieza</button></div><p class="help" id="parts-msg"></p></div></div></article></section><section class="group-sheet" id="group-sheet" hidden aria-labelledby="group-sheet-title"><form id="group-form" novalidate><div class="panel"><button class="back" type="button" id="close-group-sheet">‹ Inicio</button><h2 class="subhead" id="group-sheet-title">Grupo</h2><p class="help">Orden e intensidad de cada zona. El atajo HTTP usa el identificador en minúsculas.</p><label class="field-label" for="grp-label">Nombre</label><input class="field" id="grp-label" type="text" maxlength="31" autocomplete="off"><label class="field-label" for="grp-id">Identificador (atajos / API)</label><input class="field" id="grp-id" type="text" pattern="[a-z][a-z0-9_]{0,14}" maxlength="15" autocomplete="off"><label class="field-label" for="grp-next">Solapamiento entre pasos</label><p class="help">Cuando el fade del paso actual llega a este porcentaje, empieza el siguiente.</p><div class="chips" id="grp-next-chips" role="radiogroup" aria-label="Solapamiento"><button class="chip" type="button" data-grp-next="50" aria-pressed="false">50%</button><button class="chip" type="button" data-grp-next="70" aria-pressed="true">70%</button><button class="chip" type="button" data-grp-next="85" aria-pressed="false">85%</button><button class="chip" type="button" data-grp-next="custom" aria-pressed="false">Otro</button></div><input class="field" id="grp-next" type="number" min="5" max="100" step="1" value="70" hidden></div><div class="panel"><h2 class="subhead">Secuencia</h2><p class="help">Los pasos se ejecutan en orden. Usa las flechas para reordenar.</p><div id="grp-steps" class="group-step-list"></div><div class="row"><button class="text-btn" type="button" id="grp-add-step">Agregar paso</button></div></div><div class="panel"><div class="row"><button class="primary" type="submit" id="save-group">Guardar grupo</button></div><div class="row"><button class="text-btn danger" type="button" id="delete-group" hidden>Eliminar grupo</button></div></div></form></section><section class="view" id="view-routines" hidden><h2 class="section-label">Rutinas</h2><div class="dirty-bar" id="routine-dirty" hidden><span>Cambios sin guardar</span><button type="button" id="save-routines">Guardar</button></div><div class="panel"><h2>Nueva rutina</h2><p class="help">Elige cuándo y qué debe ocurrir. Encender usa el nivel configurado en Ajustes. Los grupos Habitación y Baby, en Inicio, hacen su propia secuencia.</p><label class="field-label" for="sch-time">Hora</label><input class="field" id="sch-time" type="time" value="22:00" required><p class="field-label">Dónde</p><div class="chips" id="zone-chips" role="radiogroup" aria-label="Dónde"><button class="chip" type="button" data-value="cuna" aria-pressed="true">Cunero</button><button class="chip" type="button" data-value="setup" aria-pressed="false">Setup</button><button class="chip" type="button" data-value="both" aria-pressed="false">Ambas</button></div><p class="field-label">Qué hacer</p><div class="chips" id="action-chips" role="radiogroup" aria-label="Qué hacer"><button class="chip" type="button" data-value="off" aria-pressed="true">Apagar</button><button class="chip" type="button" data-value="on" aria-pressed="false">Encender</button><button class="chip" type="button" data-value="level" aria-pressed="false">Nivel</button></div><div id="level-box"><label class="field-label" for="sch-level">Nivel</label><input class="field" id="sch-level" type="number" min="0" max="100" value="30"></div><div class="row"><button class="primary" id="add-routine" type="button">Agregar</button></div></div><div class="panel list" id="routine-list"></div></section><section class="view" id="view-settings" hidden><div class="settings-page" id="settings-root"><h2 class="section-label">Ajustes</h2><div class="panel"><h2>Apariencia</h2><p class="help">Automático sigue la apariencia del iPhone.</p><div class="choices" role="group" aria-label="Apariencia"><button class="choice" type="button" data-theme-choice="auto" aria-pressed="true">Automático</button><button class="choice" type="button" data-theme-choice="light" aria-pressed="false">Claro</button><button class="choice" type="button" data-theme-choice="dark" aria-pressed="false">Oscuro</button></div></div><div class="panel list"><button class="menu-row" type="button" data-page="settings-light">Encendido <span aria-hidden="true">›</span></button><button class="menu-row" type="button" data-page="settings-alternate">Modo alternado <span aria-hidden="true">›</span></button><button class="menu-row" type="button" data-page="settings-camera">Cámara <span aria-hidden="true">›</span></button><button class="menu-row" type="button" data-page="settings-printer">Impresora 3D <span aria-hidden="true">›</span></button><button class="menu-row" type="button" data-page="settings-firmware">Firmware <span aria-hidden="true">›</span></button><button class="menu-row" id="open-link" type="button" data-page="settings-link" hidden>Conexión <span aria-hidden="true">›</span></button></div></div><div class="settings-page" id="settings-light" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Encendido</h2><p class="help">Estos valores cambian la suavidad de todas las zonas y del grupo.</p><label class="field-label" for="cfg-fade-on">Encendido suave (ms)</label><input class="field" id="cfg-fade-on" type="number" min="200" max="15000" step="50" value="1100"><label class="field-label" for="cfg-fade-off">Apagado suave (ms)</label><input class="field" id="cfg-fade-off" type="number" min="200" max="15000" step="50" value="1400"><label class="field-label" for="cfg-gamma">Curva de brillo</label><input class="field" id="cfg-gamma" type="number" min="1" max="4" step="0.1" value="2.2"><label class="field-label" for="cfg-default-on">Nivel al encender (%)</label><input class="field" id="cfg-default-on" type="number" min="1" max="100" value="50"><div class="row"><button class="primary" id="save-settings" type="button">Guardar</button></div></div></div><div class="settings-page" id="settings-alternate" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Modo alternado</h2><p class="help">También puedes activarlo con el icono de la pantalla principal.</p><div class="menu-row"><span>Activado</span><button class="switch" id="alt-switch" type="button" role="switch" aria-checked="false" aria-label="Modo alternado"></button></div><label class="field-label" for="alt-level">Intensidad (%)</label><input class="field" id="alt-level" type="number" min="0" max="100" value="80"><label class="field-label" for="alt-period">Tiempo de cada turno (ms)</label><input class="field" id="alt-period" type="number" min="0" max="5000" step="100" value="700"><div class="row"><button class="primary" id="save-alternate" type="button">Guardar</button></div></div></div><div class="settings-page" id="settings-camera" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Cámara de impresora</h2><p class="help">Stream MJPEG de la laptop. Se guarda en este dispositivo; puedes cambiar la IP sin recompilar.</p><label class="field-label" for="camera-url">URL del stream</label><input class="field" id="camera-url" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.0.8:8080/stream.mjpg" required><div class="row"><button class="primary" id="save-camera" type="button">Guardar</button></div></div></div><div class="settings-page" id="settings-printer" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Impresora 3D</h2><p class="help">Dirección HTTP de Moonraker. El WebSocket usa el mismo host en /websocket. Se guarda en este dispositivo.</p><label class="field-label" for="printer-url">URL de Moonraker</label><input class="field" id="printer-url" type="url" inputmode="url" autocomplete="off" placeholder="http://192.168.0.6:7125" required><div class="row"><button class="primary" id="save-printer" type="button">Guardar</button></div></div></div><div class="settings-page" id="settings-firmware" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Firmware</h2><p class="field-label">Versión instalada</p><p class="help" id="ota-version">–</p><p class="field-label">Estado</p><p class="help" id="ota-msg">–</p><div class="row"><button class="primary" id="ota-btn" type="button">Buscar actualización</button></div></div></div><div class="settings-page" id="settings-link" hidden><div class="panel"><button class="back" type="button">‹ Ajustes</button><h2 class="subhead">Conexión</h2><label class="field-label" for="esp-base">Dirección del controlador</label><input class="field" id="esp-base" type="url" placeholder="http://192.168.0.24" required><div class="row"><button class="primary" id="save-link" type="button">Conectar</button></div></div></div></section></div><div class="confirm-sheet" id="confirm-sheet" hidden><div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><h2 id="confirm-title">Confirmar</h2><p id="confirm-body"></p><div class="confirm-actions"><button class="text-btn" type="button" id="confirm-cancel">Cancelar</button><button class="primary" type="button" id="confirm-ok">Confirmar</button></div></div></div><nav class="tabbar" aria-label="Secciones"><div class="tabbar-inner"><button class="tab" type="button" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-8.5z" fill="currentColor"/></svg>Inicio</button><button class="tab" type="button" data-view="printer" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V5h12v3M6 17h3v3h6v-3h3v-6H6v6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 13h2M14 13h2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Impresora</button><button class="tab" type="button" data-view="routines" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Rutinas</button><button class="tab" type="button" data-view="settings" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Ajustes</button></div></nav>
 <script>const POLL_MS = 350;
 const PENDING_MAX_MS = 5000;
 const EXPECT_MAX_MS = 8000;
@@ -137,9 +137,14 @@ view.hidden = view.id !== 'view-' + name;
 document.querySelectorAll('.tab').forEach((tab) => {
 tab.setAttribute('aria-current', tab.dataset.view === name ? 'page' : 'false');
 });
-if (name !== 'printer' && cameraOpen) setCameraOpen(false);
-if (name === 'printer') startPrinterLive();
-else stopPrinterLive();
+if (name === 'printer') {
+setCameraOpen(true);
+startPrinterLive();
+refreshGcodeList();
+} else {
+if (cameraOpen) setCameraOpen(false);
+stopPrinterLive();
+}
 if (name === 'settings') showSettingsPage('settings-root');
 }
 function showSettingsPage(id) {
@@ -900,19 +905,23 @@ const extra = document.getElementById('extra-camera');
 const openBtn = document.getElementById('open-camera');
 const sub = document.getElementById('camera-sub');
 if (!tile || !extra || !openBtn || !sub) return;
-tile.classList.toggle('is-expanded', cameraOpen);
-extra.hidden = !cameraOpen;
-openBtn.setAttribute('aria-expanded', String(cameraOpen));
+tile.classList.add('is-expanded');
+extra.hidden = false;
+openBtn.setAttribute('aria-expanded', 'true');
 if (!cameraOpen) {
-sub.textContent = 'Cerrada';
+sub.textContent = 'En espera';
 return;
 }
 const err = document.getElementById('camera-error');
-sub.textContent = err && !err.hidden ? 'No disponible' : 'En vivo';
+const loading = document.getElementById('camera-loading');
+if (err && !err.hidden) sub.textContent = 'No disponible';
+else if (loading && !loading.hidden) sub.textContent = 'Conectando…';
+else sub.textContent = 'En vivo';
 }
 function showCameraError() {
 const img = document.getElementById('camera-stream');
 const err = document.getElementById('camera-error');
+const loading = document.getElementById('camera-loading');
 if (!img || !err) return;
 clearTimeout(cameraFailTimer);
 cameraFailTimer = null;
@@ -921,22 +930,26 @@ img.onerror = null;
 img.removeAttribute('src');
 img.src = '';
 img.hidden = true;
+if (loading) loading.hidden = true;
 err.hidden = false;
 paintCamera();
 }
 function showCameraStream() {
 const img = document.getElementById('camera-stream');
 const err = document.getElementById('camera-error');
+const loading = document.getElementById('camera-loading');
 if (!img || !err) return;
 clearTimeout(cameraFailTimer);
 cameraFailTimer = null;
 err.hidden = true;
+if (loading) loading.hidden = true;
 img.hidden = false;
 paintCamera();
 }
 function disconnectCamera() {
 const img = document.getElementById('camera-stream');
 const err = document.getElementById('camera-error');
+const loading = document.getElementById('camera-loading');
 cameraConnectToken++;
 clearTimeout(cameraFailTimer);
 cameraFailTimer = null;
@@ -948,16 +961,19 @@ img.src = '';
 img.hidden = true;
 }
 if (err) err.hidden = true;
+if (loading) loading.hidden = true;
 }
 function connectCamera() {
 const img = document.getElementById('camera-stream');
 const err = document.getElementById('camera-error');
+const loading = document.getElementById('camera-loading');
 if (!img || !err) return;
 const token = ++cameraConnectToken;
 clearTimeout(cameraFailTimer);
 cameraFailTimer = null;
 err.hidden = true;
 img.hidden = true;
+if (loading) loading.hidden = false;
 img.onload = null;
 img.onerror = null;
 img.removeAttribute('src');
@@ -1089,6 +1105,7 @@ showSaveFeedback('✓ Impresora guardada');
 if (printerLive) {
 stopPrinterLive();
 startPrinterLive();
+refreshGcodeList();
 }
 }
 function deepMerge(target, source) {
@@ -1217,20 +1234,36 @@ setPartsMsg('Exclusión pendiente…');
 }
 paintParts();
 }
+function encodeMoonrakerPath(path) {
+return String(path || '').split('/').map(encodeURIComponent).join('/');
+}
+function moonrakerCorsHint(err) {
+const msg = (err && err.message) || '';
+if (/CORS|Failed to fetch|NetworkError|Load failed|red o CORS/i.test(msg)) {
+return msg + '. Si abres el panel desde otro origen, añade ese dominio en cors_domains de [authorization] en moonraker.conf.';
+}
+return msg;
+}
 async function moonrakerFetch(path, options) {
 const base = getPrinterUrl();
 const opts = options || {};
 const headers = Object.assign({}, opts.headers || {});
-if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+let body;
+if (opts.formData) {
+body = opts.formData;
+} else if (opts.body !== undefined && opts.body !== null) {
+if (!headers['Content-Type']) headers['Content-Type'] = 'application/json';
+body = typeof opts.body === 'string' ? opts.body : JSON.stringify(opts.body);
+}
 let response;
 try {
 response = await fetch(base + path, {
 method: opts.method || 'GET',
 headers,
-body: opts.body ? JSON.stringify(opts.body) : undefined
+body
 });
 } catch (e) {
-const err = new Error('No se pudo contactar Moonraker (red o CORS)');
+const err = new Error(moonrakerCorsHint({ message: 'No se pudo contactar Moonraker (red o CORS)' }));
 err.cause = e;
 throw err;
 }
@@ -1244,6 +1277,395 @@ throw new Error(String(msg));
 }
 if (data.error) throw new Error(data.error.message || 'Error de Moonraker');
 return data;
+}
+function moonrakerUploadFile(file, onProgress) {
+return new Promise((resolve, reject) => {
+const base = getPrinterUrl();
+const xhr = new XMLHttpRequest();
+xhr.open('POST', base + '/server/files/upload');
+xhr.responseType = 'text';
+xhr.upload.onprogress = (event) => {
+if (!onProgress || !event.lengthComputable) return;
+onProgress(event.loaded / event.total);
+};
+xhr.onload = () => {
+let data = {};
+try { data = xhr.responseText ? JSON.parse(xhr.responseText) : {}; }
+catch (e) {
+reject(new Error('Respuesta no válida de Moonraker'));
+return;
+}
+if (xhr.status < 200 || xhr.status >= 300) {
+const msg = (data.error && (data.error.message || data.error)) || ('HTTP ' + xhr.status);
+reject(new Error(String(msg)));
+return;
+}
+if (data.error) {
+reject(new Error(data.error.message || 'Error de Moonraker'));
+return;
+}
+resolve(data);
+};
+xhr.onerror = () => {
+reject(new Error(moonrakerCorsHint({ message: 'No se pudo contactar Moonraker (red o CORS)' })));
+};
+const form = new FormData();
+form.append('file', file, file.name);
+xhr.send(form);
+});
+}
+let gcodeFiles = [];
+let gcodeSelected = new Set();
+let gcodeMeta = {};
+let gcodeBusy = false;
+let gcodeListToken = 0;
+function setGcodeMsg(message, isError) {
+const el = document.getElementById('gcode-msg');
+if (!el) return;
+el.textContent = message || '';
+el.style.color = isError ? '#ffb4a8' : '';
+}
+function formatBytes(bytes) {
+const n = Number(bytes);
+if (!Number.isFinite(n) || n < 0) return '—';
+if (n < 1024) return n + ' B';
+if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10 * 1024 ? 1 : 0) + ' KB';
+return (n / (1024 * 1024)).toFixed(n < 10 * 1024 * 1024 ? 1 : 0) + ' MB';
+}
+function formatEpochDate(epochSec) {
+const n = Number(epochSec);
+if (!Number.isFinite(n) || n <= 0) return '—';
+try {
+return new Date(n * 1000).toLocaleString('es-MX', {
+dateStyle: 'short',
+timeStyle: 'short'
+});
+} catch (e) {
+return '—';
+}
+}
+function formatEstimatedPrint(seconds) {
+const n = Math.max(0, Math.round(Number(seconds) || 0));
+if (!n) return null;
+const h = Math.floor(n / 3600);
+const m = Math.floor((n % 3600) / 60);
+if (h <= 0) return m + ' min';
+if (m <= 0) return h + ' h';
+return h + ' h ' + m + ' min';
+}
+function gcodeBaseName(path) {
+const parts = String(path || '').split('/');
+return parts[parts.length - 1] || path;
+}
+function paintGcodeActions() {
+const printBtn = document.getElementById('gcode-print');
+const deleteBtn = document.getElementById('gcode-delete');
+if (!printBtn || !deleteBtn) return;
+const count = gcodeSelected.size;
+printBtn.disabled = gcodeBusy || count !== 1;
+deleteBtn.disabled = gcodeBusy || count < 1;
+}
+function pickLargestThumbnail(thumbs) {
+if (!Array.isArray(thumbs) || !thumbs.length) return null;
+let best = null;
+let bestArea = -1;
+thumbs.forEach((t) => {
+if (!t || !t.relative_path) return;
+const area = (Number(t.width) || 0) * (Number(t.height) || 0);
+if (area >= bestArea) {
+bestArea = area;
+best = t;
+}
+});
+return best;
+}
+function paintGcodeList() {
+const list = document.getElementById('gcode-list');
+if (!list) return;
+list.innerHTML = '';
+if (!gcodeFiles.length) {
+const empty = document.createElement('p');
+empty.className = 'gcode-empty';
+empty.id = 'gcode-empty';
+empty.textContent = 'Sin archivos todavía';
+list.appendChild(empty);
+paintGcodeActions();
+return;
+}
+gcodeFiles.forEach((file) => {
+const path = file.path;
+const meta = gcodeMeta[path] || {};
+const item = document.createElement('label');
+item.className = 'gcode-item';
+item.dataset.path = path;
+const check = document.createElement('input');
+check.type = 'checkbox';
+check.checked = gcodeSelected.has(path);
+check.addEventListener('change', () => {
+if (check.checked) gcodeSelected.add(path);
+else gcodeSelected.delete(path);
+paintGcodeActions();
+});
+const thumbWrap = document.createElement('div');
+const thumbInfo = pickLargestThumbnail(meta.thumbnails);
+if (thumbInfo) {
+const img = document.createElement('img');
+img.className = 'gcode-thumb';
+img.alt = '';
+img.loading = 'lazy';
+img.src = getPrinterUrl() + '/server/files/gcodes/' + encodeMoonrakerPath(thumbInfo.relative_path);
+img.onerror = () => {
+const ph = document.createElement('div');
+ph.className = 'gcode-thumb-ph';
+ph.textContent = 'GCODE';
+img.replaceWith(ph);
+};
+thumbWrap.appendChild(img);
+} else {
+const ph = document.createElement('div');
+ph.className = 'gcode-thumb-ph';
+ph.textContent = 'GCODE';
+thumbWrap.appendChild(ph);
+}
+const copy = document.createElement('div');
+copy.className = 'gcode-copy';
+const name = document.createElement('p');
+name.className = 'gcode-name';
+name.textContent = gcodeBaseName(path);
+const metaLine = document.createElement('p');
+metaLine.className = 'gcode-meta';
+const bits = [formatBytes(file.size), formatEpochDate(file.modified)];
+const eta = formatEstimatedPrint(meta.estimated_time);
+if (eta) bits.push(eta);
+if (meta.filament_weight_total != null && Number.isFinite(+meta.filament_weight_total)) {
+bits.push((+meta.filament_weight_total).toFixed(1) + ' g');
+}
+if (meta.layer_height != null && Number.isFinite(+meta.layer_height)) {
+bits.push((+meta.layer_height) + ' mm capa');
+}
+metaLine.textContent = bits.join(' · ');
+copy.appendChild(name);
+copy.appendChild(metaLine);
+item.appendChild(check);
+item.appendChild(thumbWrap);
+item.appendChild(copy);
+list.appendChild(item);
+});
+paintGcodeActions();
+}
+async function loadGcodeMetadata(path) {
+try {
+const data = await moonrakerFetch('/server/files/metadata?filename=' + encodeMoonrakerPath(path));
+const result = data.result || {};
+gcodeMeta[path] = {
+thumbnails: result.thumbnails || [],
+estimated_time: result.estimated_time,
+filament_weight_total: result.filament_weight_total,
+layer_height: result.layer_height
+};
+} catch (e) {
+gcodeMeta[path] = gcodeMeta[path] || {};
+}
+}
+async function refreshGcodeList() {
+const token = ++gcodeListToken;
+setGcodeMsg('Cargando archivos…');
+try {
+const data = await moonrakerFetch('/server/files/list?root=gcodes');
+if (token !== gcodeListToken) return;
+const rows = Array.isArray(data.result) ? data.result.slice() : [];
+rows.sort((a, b) => (Number(b.modified) || 0) - (Number(a.modified) || 0));
+gcodeFiles = rows.filter((row) => row && row.path);
+const keep = new Set(gcodeFiles.map((f) => f.path));
+gcodeSelected.forEach((path) => {
+if (!keep.has(path)) gcodeSelected.delete(path);
+});
+paintGcodeList();
+setGcodeMsg(gcodeFiles.length ? '' : 'Sin archivos todavía');
+await Promise.all(gcodeFiles.map(async (file) => {
+await loadGcodeMetadata(file.path);
+if (token !== gcodeListToken) return;
+paintGcodeList();
+}));
+} catch (e) {
+if (token !== gcodeListToken) return;
+setGcodeMsg(moonrakerCorsHint(e), true);
+}
+}
+function renderUploadQueue(items) {
+const box = document.getElementById('gcode-upload-list');
+if (!box) return;
+box.hidden = !items.length;
+box.innerHTML = '';
+items.forEach((item) => {
+const row = document.createElement('div');
+row.className = 'gcode-upload-item';
+const copy = document.createElement('div');
+copy.className = 'gcode-copy';
+copy.style.gridColumn = '1 / -1';
+const name = document.createElement('p');
+name.className = 'gcode-name';
+name.textContent = item.name;
+const bar = document.createElement('div');
+bar.className = 'gcode-progress';
+const fill = document.createElement('span');
+fill.style.width = Math.round((item.progress || 0) * 100) + '%';
+bar.appendChild(fill);
+const status = document.createElement('p');
+status.className = 'gcode-upload-status' + (item.error ? ' is-error' : item.done ? ' is-ok' : '');
+status.textContent = item.error || item.status || '';
+copy.appendChild(name);
+copy.appendChild(bar);
+copy.appendChild(status);
+row.appendChild(copy);
+box.appendChild(row);
+});
+}
+async function uploadGcodeFiles(fileList) {
+const files = Array.from(fileList || []).filter((f) => f && f.name);
+if (!files.length || gcodeBusy) return;
+gcodeBusy = true;
+paintGcodeActions();
+const items = files.map((file) => ({
+name: file.name,
+progress: 0,
+status: 'En cola…',
+done: false,
+error: ''
+}));
+renderUploadQueue(items);
+setGcodeMsg('Subiendo…');
+let failed = 0;
+for (let i = 0; i < files.length; i++) {
+const file = files[i];
+items[i].status = 'Subiendo…';
+renderUploadQueue(items);
+try {
+await moonrakerUploadFile(file, (pct) => {
+items[i].progress = pct;
+items[i].status = Math.round(pct * 100) + '%';
+renderUploadQueue(items);
+});
+items[i].progress = 1;
+items[i].done = true;
+items[i].status = 'Listo';
+renderUploadQueue(items);
+} catch (e) {
+failed += 1;
+items[i].error = moonrakerCorsHint(e);
+items[i].status = '';
+renderUploadQueue(items);
+}
+}
+gcodeBusy = false;
+paintGcodeActions();
+await refreshGcodeList();
+if (failed) setGcodeMsg('Algunos archivos no se subieron (' + failed + ')', true);
+else setGcodeMsg('Subida completa');
+}
+function selectedGcodePaths() {
+return Array.from(gcodeSelected);
+}
+async function requestGcodePrint() {
+const paths = selectedGcodePaths();
+if (paths.length !== 1 || gcodeBusy) return;
+const path = paths[0];
+try {
+const data = await moonrakerFetch('/printer/objects/query?print_stats');
+const state = String((((data.result || {}).status || {}).print_stats || {}).state || '').toLowerCase();
+if (state === 'printing' || state === 'paused') {
+setGcodeMsg('La impresora está ' + (state === 'paused' ? 'en pausa' : 'imprimiendo') + '; no se puede iniciar otra.', true);
+return;
+}
+} catch (e) {
+setGcodeMsg(moonrakerCorsHint(e), true);
+return;
+}
+openConfirm('Imprimir', '¿Iniciar «' + gcodeBaseName(path) + '» y dejar la velocidad en 70%?', () => {
+closeConfirm();
+gcodeBusy = true;
+paintGcodeActions();
+setGcodeMsg('Iniciando impresión…');
+(async () => {
+try {
+await moonrakerFetch('/printer/print/start?filename=' + encodeMoonrakerPath(path), {
+method: 'POST',
+body: {}
+});
+await moonrakerFetch('/printer/gcode/script?script=' + encodeURIComponent('M220 S70'), {
+method: 'POST',
+body: {}
+});
+setGcodeMsg('Impresión iniciada · velocidad 70%');
+} catch (e) {
+setGcodeMsg(moonrakerCorsHint(e), true);
+} finally {
+gcodeBusy = false;
+paintGcodeActions();
+}
+})();
+});
+}
+function requestGcodeDelete() {
+const paths = selectedGcodePaths();
+if (!paths.length || gcodeBusy) return;
+const label = paths.length === 1
+? '«' + gcodeBaseName(paths[0]) + '»'
+: paths.length + ' archivos';
+openConfirm('Borrar archivos', '¿Borrar ' + label + ' de la impresora?', () => {
+closeConfirm();
+gcodeBusy = true;
+paintGcodeActions();
+setGcodeMsg('Borrando…');
+(async () => {
+const errors = [];
+for (const path of paths) {
+try {
+await moonrakerFetch('/server/files/gcodes/' + encodeMoonrakerPath(path), { method: 'DELETE' });
+gcodeSelected.delete(path);
+} catch (e) {
+errors.push(gcodeBaseName(path) + ': ' + moonrakerCorsHint(e));
+}
+}
+gcodeBusy = false;
+await refreshGcodeList();
+if (errors.length) setGcodeMsg(errors.join(' · '), true);
+else setGcodeMsg('Archivos borrados');
+})();
+});
+}
+function bindGcodeUi() {
+const input = document.getElementById('gcode-file-input');
+const drop = document.getElementById('gcode-drop');
+if (input) {
+input.addEventListener('change', () => {
+const files = input.files;
+uploadGcodeFiles(files);
+input.value = '';
+});
+}
+if (drop) {
+['dragenter', 'dragover'].forEach((type) => {
+drop.addEventListener(type, (event) => {
+event.preventDefault();
+drop.classList.add('is-dragover');
+});
+});
+['dragleave', 'drop'].forEach((type) => {
+drop.addEventListener(type, (event) => {
+event.preventDefault();
+if (type === 'dragleave' && drop.contains(event.relatedTarget)) return;
+drop.classList.remove('is-dragover');
+});
+});
+drop.addEventListener('drop', (event) => {
+const files = event.dataTransfer && event.dataTransfer.files;
+if (files && files.length) uploadGcodeFiles(files);
+});
+}
+document.getElementById('gcode-refresh').addEventListener('click', () => refreshGcodeList());
+document.getElementById('gcode-print').addEventListener('click', requestGcodePrint);
+document.getElementById('gcode-delete').addEventListener('click', requestGcodeDelete);
 }
 async function loadPrinterSnapshot() {
 const query = Object.keys(PRINTER_OBJECTS).join('&');
@@ -1775,12 +2197,14 @@ if (document.hidden) {
 if (cameraOpen) disconnectCamera();
 if (printerLive) stopPrinterLive();
 } else {
-if (cameraOpen) connectCamera();
-if (!document.getElementById('view-printer').hidden) startPrinterLive();
+if (!document.getElementById('view-printer').hidden) {
+setCameraOpen(true);
+startPrinterLive();
+refreshGcodeList();
+} else if (cameraOpen) {
+connectCamera();
 }
-});
-document.getElementById('open-camera').addEventListener('click', () => {
-setCameraOpen(!cameraOpen);
+}
 });
 document.getElementById('camera-retry').addEventListener('click', () => {
 if (cameraOpen) connectCamera();
@@ -1792,6 +2216,7 @@ document.getElementById('printer-url').addEventListener('input', () => markSaveD
 document.getElementById('printer-pause-resume').addEventListener('click', togglePrinterPauseResume);
 document.getElementById('printer-cancel').addEventListener('click', requestPrinterCancel);
 document.getElementById('printer-speed-apply').addEventListener('click', applyPrinterSpeed);
+bindGcodeUi();
 document.getElementById('open-parts').addEventListener('click', () => {
 partsOpen = !partsOpen;
 paintParts();
